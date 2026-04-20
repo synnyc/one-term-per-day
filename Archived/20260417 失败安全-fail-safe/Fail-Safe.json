@@ -1,0 +1,214 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 17, 2026",
+    "title": "失败安全\nFail-Safe",
+    "definition": "当智能体链路失真、越界或无法验证时，系统按预设规则自动退回安全边界的控制机制。",
+    "definition_source": "定义归纳：Anthropic Engineering；OpenAI official guide；NIST AI 600-1",
+    "summary": "Fail-Safe = 异常触发 + 阻断危险动作 + 安全收束",
+    "cover_notes": [
+      "在 **Harness Engineering** 里，它更接近 **安全收束机制**，不是传统机械或航空里的狭义失效设计。",
+      "它不等于单纯回退。回退常追求继续完成任务；**Fail-Safe** 更优先保证不把错误继续放大。",
+      "常见动作包括：**停止写操作、冻结外发、保留上下文、转人工、要求补证据**。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "核心定义",
+      "body": "在 **Harness Engineering** 语境里，**失败安全**（Fail-Safe）指的是：当模型、工具、检索、状态管理或验证链条出现异常，导致系统已经不能确信“继续执行仍然安全”时，外层 harness 让智能体自动退回一个 **更保守、可控、可审计** 的状态。这个状态未必还能完成原任务，但必须先阻止高风险动作继续发生，比如停止发送、停止提交、停止写库、停止调用高权限工具，或者把控制权交还给人。它借用了传统工程里“失效后进入安全状态”的思想，但在智能体系统中，重点不再是机械装置如何停机，而是 **当智能体不再值得继续信任时，系统如何有边界地收束**。",
+      "highlight": "**Fail-Safe 的重点不是把任务做完，而是在不确定时先把系统拉回安全边界。**"
+    },
+    {
+      "type": "text_block",
+      "title": "它在 Harness 里到底管什么",
+      "paragraphs": [
+        "如果说 **Guardrails** 负责提前设边界，**Fallback Strategy** 负责主路径走不通时改走替代路径，那么 **Fail-Safe** 管的是更靠后的那个问题：当系统已经不能证明自己继续跑下去是安全的，应该如何马上收束。它关心的不是“还有没有办法完成”，而是“先别再把事情做坏”。",
+        "这类机制通常出现在高风险执行链路里，例如自动发信、代码提交、配置变更、外部发布、订单处理、医疗或法务辅助建议。只要关键证据缺失、校验失败、权限异常、状态不一致或上下文污染，系统就不该继续凭猜测往下做，而要进入 **只读、暂停、待确认、待人工接管** 等安全模式。",
+        "所以在智能体系统里，Fail-Safe 更像一个 **最后兜底的控制壳层**。它不是为了让系统显得更聪明，而是为了让系统在失真时仍然有边界感。"
+      ],
+      "note_label": "一句话区别：",
+      "note_text": "**Fallback** 解决“主路走不通怎么办”；**Fail-Safe** 解决“已经不该再往前走时，怎么安全停住”。"
+    },
+    {
+      "type": "workflow",
+      "title": "Fail-Safe 通常怎么触发",
+      "subtitle": "先发现异常，再限制动作，最后把状态安全收束，而不是让模型临场自由发挥。",
+      "cards": [
+        {
+          "title": "1 发现异常",
+          "body": "监测工具报错、证据缺失、校验失败、权限越界、状态冲突或高风险阈值触发。"
+        },
+        {
+          "title": "2 立刻限权",
+          "body": "停止写操作、取消外发、熔断高权限工具，避免错误继续落地。"
+        },
+        {
+          "title": "3 进入安全状态",
+          "body": "切到只读、待确认、待补证据、待人工接管或安全停止模式。"
+        },
+        {
+          "title": "4 保留上下文",
+          "body": "记录失败原因、已完成步骤、候选答案和下一步建议，便于恢复或交接。"
+        }
+      ],
+      "card_colors": ["#D92D20", "#0000FF", "#007000", "#7A5AF8"]
+    },
+    {
+      "type": "phase_table",
+      "title": "它和相近概念怎么区分",
+      "columns": ["概念", "主要问题", "典型动作"],
+      "rows": [
+        [
+          "**失败安全** Fail-Safe",
+          "系统已经不该继续自动推进时，如何安全收束",
+          "停止写入、冻结外发、只读运行、转人工、要求补证据。它回答的是 **怎么安全停住**。"
+        ],
+        [
+          "**回退策略** Fallback Strategy",
+          "主路径失败后，是否还有更稳妥的替代路径",
+          "切备用模型、降级输出、改走缓存或简化流程。它回答的是 **还能不能换路继续**。"
+        ],
+        [
+          "**护栏机制** Guardrails",
+          "系统在执行前后，如何防越界、防违规、防高风险输出",
+          "规则拦截、分类器判定、内容过滤、参数校验、权限限制。它回答的是 **边界怎么设**。"
+        ],
+        [
+          "**人在回路** Human in the Loop",
+          "哪些关键节点必须重新交给人做判断或审批",
+          "人工审核、确认、驳回、接管。它常是 Fail-Safe 的一种落地去向。"
+        ]
+      ],
+      "column_widths": [0.22, 0.24, 0.54]
+    },
+    {
+      "type": "case_compare",
+      "title": "同一故障下，三种收束方式怎么选",
+      "scenario": {
+        "question": "智能体准备自动生成并发送客户回复，但检索超时，关键事实又未通过校验，这时该怎么处理？",
+        "setup": "这是 **Harness Engineering** 中很典型的控制问题。表面看只是“答得不准”，实质上是系统已经失去继续自动外发的充分依据。不同机制的差别，不在于是否聪明，而在于 **把风险关在哪一层**。",
+        "materials_title": "这次重点看什么",
+        "materials": [
+          "是否还允许系统 **继续自动对外动作**",
+          "是否优先保护 **正确性与可问责性**"
+        ],
+        "focus": "关键不是如何尽量把话说满，而是 **在证据不足时，谁来接着做决定**。"
+      },
+      "methods_title": "三种常见路径",
+      "methods": [
+        {
+          "name": "保守回退",
+          "english": "Fallback Continuation",
+          "definition": "系统换到更低能力但仍自动执行的备选路径，例如改用缓存、缩短回答或补发澄清问题。",
+          "result": "任务可能还能继续，但如果证据缺口已触及核心事实，继续自动外发仍有误导风险。",
+          "strength": "最大优点是 **尽量保住连续服务**，适合中低风险、短时依赖异常场景。",
+          "best_for": "更适合不涉及高风险承诺、且允许范围收缩的自动化任务。"
+        },
+        {
+          "name": "失败安全收束",
+          "english": "Fail-Safe Containment",
+          "definition": "系统不再尝试自动完成原动作，而是立刻阻断外发或写入，进入待确认或安全停止状态。",
+          "result": "速度会下降，但错误不会继续扩散；系统还能保留草稿、证据缺口和失败原因供后续处理。",
+          "strength": "最大优点是 **先把风险锁住**，避免在不确定时继续制造不可逆后果。",
+          "best_for": "更适合外发、发布、交易、代码提交或其他高后果动作前的最后一道控制。"
+        },
+        {
+          "name": "人工接管",
+          "english": "Human Handoff",
+          "definition": "系统把当前状态、候选答案、缺失证据和建议动作整理给人工，由人决定是否继续。",
+          "result": "效率会更低，但关键判断被重新交给可问责的人，合规性和可解释性更强。",
+          "strength": "最大优点是 **把最后决策权交还给人**，尤其适合高风险、低容错场景。",
+          "best_for": "更适合金融、医疗、法务、企业承诺和生产变更等需要明确责任链的任务。"
+        }
+      ],
+      "field_order": ["definition", "result", "strength", "best_for"],
+      "method_colors": ["#1D4ED8", "#D92D20", "#007000"],
+      "note_label": "补充说明：",
+      "note_text": "很多成熟系统会分层使用这三种路径：先尝试保守回退；一旦触及高风险阈值，就进入 **Fail-Safe**；必要时再转人工。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "设计一个好的 Fail-Safe，要抓住什么",
+      "variant": "headline_list",
+      "items": [
+        "默认拒绝危险动作：高权限写操作、对外发布、代码提交和不可逆变更，最好采用 **默认关闭**。一旦关键校验失效，系统应先停，再谈怎么继续。",
+        "触发条件要写成规则：不要只写“模型自己判断风险高就停”。更稳妥的做法是把 **证据缺失、校验失败、工具异常、状态冲突、置信度阈值** 写成明确触发器。",
+        "停下时要保留现场：Fail-Safe 不是把错误静默吞掉，而是要保留 **当前上下文、失败原因、已完成步骤、建议下一步**，否则人工接手时仍会重新摸索。",
+        "安全状态必须可验证：团队要能通过日志、评测、故障注入和回放，证明系统真的会在该停的时候停，而不是只在设计文档里写着“有兜底”。"
+      ],
+      "note_label": "容易误判的一点：",
+      "note_text": "如果系统只是失败后给出一句模糊提示，却没有真正阻断危险动作，那通常还不算真正的 **Fail-Safe**。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "标准、规范与近期动态",
+      "items": [
+        "Anthropic 在 **2025-11-26** 的 **Effective harnesses for long-running agents** 中强调，长任务 agent 需要结构化工件、验证者、清晰交接和受控迭代，而不是让模型一直自由延长运行。这为 **Fail-Safe** 提供了典型 harness 语境：当轨迹失控时，要先把链路收紧。",
+        "Anthropic 又在 **2026-03-24** 发布 **Harness design for long-running application development**，进一步把 harness 讨论推向应用开发流程本身。其核心方向很明确：把代理错误转化为可诊断、可收束、可改进的系统行为，而不是临场补救。",
+        "OpenAI 在 **A practical guide to building agents** 中把“当代理失败时暂停执行并把控制权交还用户”列为核心能力之一；NIST 的 **AI RMF Playbook** 于 **2026-03-27** 更新，且 **AI Risk Management Framework** 页面在 **2026-04-07** 发布关键基础设施可信 AI Profile 概念说明。这说明“何时停、如何交还控制权”正越来越被视为正式治理能力，而不只是工程技巧。"
+      ],
+      "note_label": "趋势判断：",
+      "note_text": "在智能体系统里，**Fail-Safe** 正从抽象安全口号，变成与评测、审批、可观测性和责任链直接相连的运行控制点。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "驾驭工程（Harness Engineering）：为模型外层设计控制壳层、工具编排和评测闭环，Fail-Safe 是其中的重要收束机制。",
+        "回退策略（Fallback Strategy）：主路径失败时切到替代路径，常发生在真正进入 Fail-Safe 之前。",
+        "护栏机制（Guardrails）：通过规则、分类器和权限限制拦住越界行为，是 Fail-Safe 的前置防线。",
+        "人在回路（Human in the Loop）：把关键判断权交还给人，常是 Fail-Safe 的最终去向之一。",
+        "优雅降级（Graceful Degradation）：在功能缩水前提下维持基本可用，属于较温和的回退方式。",
+        "断路器（Circuit Breaker）：当失败持续发生时主动熔断调用链，防止系统在坏路径上反复消耗。",
+        "可观测性（Observability）：通过日志、指标和轨迹看清 Fail-Safe 何时触发、是否有效。",
+        "Agent Evals：用可复现评测验证系统是否会在该停的时候停，而不是错过触发点。",
+        "Handoff：把任务状态、上下文和失败原因交给其他代理或人工，是安全收束的重要实现形式。",
+        "权限分级（Least Privilege）：默认只给最小必要权限，能减少进入高风险 Fail-Safe 的频率和后果。",
+        "状态机（State Machine）：把运行态、异常态和待确认态写清楚，有助于把 Fail-Safe 做成可执行逻辑。",
+        "Runbook：把触发阈值、升级路径和人工处置动作写成操作规范，避免故障时临场 improvisation。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Harness design for long-running application development",
+      "source": "Anthropic Engineering, 2026-03-24",
+      "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+    },
+    {
+      "title": "Effective harnesses for long-running agents",
+      "source": "Anthropic Engineering, 2025-11-26",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    },
+    {
+      "title": "A practical guide to building agents",
+      "source": "OpenAI official guide",
+      "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+    },
+    {
+      "title": "Safety best practices",
+      "source": "OpenAI API official docs",
+      "url": "https://platform.openai.com/docs/guides/safety-best-practices"
+    },
+    {
+      "title": "AI Risk Management Framework Playbook",
+      "source": "NIST, updated 2026-03-27",
+      "url": "https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF"
+    },
+    {
+      "title": "AI Risk Management Framework",
+      "source": "NIST, page updated 2026-04-07",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "source": "NIST AI 600-1, 2024-07-26",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "title": "ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system",
+      "source": "International Organization for Standardization, 2023",
+      "url": "https://www.iso.org/standard/81230.html"
+    }
+  ]
+}

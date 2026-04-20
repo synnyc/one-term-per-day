@@ -1,0 +1,146 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 06, 2026",
+    "title": "以用户为中心的设计\nUser-Centered Design",
+    "definition": "一种围绕用户目标、使用情境与反馈来组织研究、设计、测试和迭代的设计方法；相关国家与国际标准多使用“以人为中心的设计”表述。",
+    "definition_source": "定义来源：GB/T 18978.210-2024；ISO 9241-210:2019",
+    "summary": "UCD = 理解用户 + 验证方案 + 持续迭代"
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是以用户为中心的设计？",
+      "body": "以用户为中心的设计，强调先理解用户是谁、要完成什么任务、会在什么情境中使用产品，再据此组织需求、交互、界面、内容和验证流程。它不是只在最后做一次满意度调查，也不是把“用户喜欢什么”当成唯一标准，而是在整个设计周期里反复用研究和测试校正方案。国际与国家标准中更常见的表述是 **Human-Centred Design**，在数字产品和服务语境里，User-Centered Design 通常可视为其更贴近产品实践的表达。",
+      "highlight": "核心不是“替用户做决定”，而是让设计决策持续接受真实使用证据的检验。",
+      "list_title": "哪些情况属于这个概念",
+      "items": [
+        "在立项前做访谈、观察或任务分析，先确认真实用户问题。",
+        "用原型和可用性测试验证流程是否顺手，而不是只凭内部判断。",
+        "上线后继续根据数据、反馈和错误点迭代，而不是把设计当成一次性交付。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "核心原则",
+      "variant": "headline_list",
+      "items": [
+        "从情境出发：先理解用户目标、场景、限制条件和任务链条。脱离使用情境的“好设计”，往往只在评审会上成立。",
+        "让用户参与：用户不是结项时才出现。研究、原型测试、上线复盘都应让真实用户参与验证。",
+        "证据驱动迭代：设计不是一次定稿。观察、测试、数据和投诉，都是修正方案的依据。",
+        "同时兼顾整体体验：标准强调的不只是界面易看，还包括有效性、效率、满意度、可访问性和使用风险。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "“用户中心”不等于“所有意见都照单全收”，而是以任务完成和使用证据来做取舍。"
+    },
+    {
+      "type": "workflow",
+      "title": "UCD通常怎么开展",
+      "subtitle": "它更像一个循环过程，而不是线性瀑布流程。",
+      "cards": [
+        {
+          "title": "1 识别用户与情境",
+          "body": "确认用户群体、任务目标、使用环境与限制"
+        },
+        {
+          "title": "2 提炼需求与原则",
+          "body": "把研究发现转成需求、信息结构与设计约束"
+        },
+        {
+          "title": "3 原型验证",
+          "body": "通过原型、走查和可用性测试尽早发现问题"
+        },
+        {
+          "title": "4 上线后迭代",
+          "body": "结合数据、反馈和异常持续优化"
+        }
+      ],
+      "card_colors": [
+        "#0000FF",
+        "#D92D20",
+        "#007000",
+        "#0000FF"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关政策与规范",
+      "items": [
+        "GB/T 18978.210-2024：我国现行国家标准，等同采用 ISO 9241-210，2025年3月1日起实施，为交互系统的人本设计提供通用框架。",
+        "ISO 9241-210:2019：国际上讨论人本设计最常引用的基础标准，强调基于对用户、任务和环境的明确理解来开展设计与评估。",
+        "美国《21st Century IDEA》及 OMB M-23-22：要求联邦机构改进数字服务体验，强调以公众需求、可访问性和可用性为导向。",
+        "GOV.UK Service Manual 与 GOV.UK Design System：政府数字服务的官方实践体系，把用户研究、内容设计、无障碍和持续测试纳入标准工作流。"
+      ]
+    },
+    {
+      "type": "text_block",
+      "title": "从用户中心到AI中心？",
+      "paragraphs": [
+        "过去我们习惯做以用户为中心的设计，默认产品的直接操作者是人，因此重点是让界面更易懂、流程更顺手、信息更可见。未来如果越来越多任务先由 AI 代理执行，再由人确认结果，设计对象就不再只是“人如何操作系统”，而会变成“AI 如何代表人去理解目标、调用工具、处理异常，再把结果交还给人”。",
+        "这会带来几个明显区别。第一，界面重心可能从按钮和页面，转向目标设定、权限边界、上下文供给和反馈回路。第二，设计重点可能从减少点击，转向减少误解、误调用和越权执行。第三，评估标准也会扩展，不只看人是否好用，还要看 AI 是否可控、可解释、可审计、可纠偏。",
+        "但这不意味着“用户中心”会被取代。更可能的变化是，未来设计要同时面向两类使用者：一类是真实用户，另一类是代替用户行动的 AI。人要容易理解系统，AI 也要容易理解人的意图、规则和限制。某种意义上，AI-centered design 不是放弃用户，而是在用户与系统之间，多设计一个会行动的新中介。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "常见误解",
+      "items": [
+        "“用户喜欢什么就做什么”：UCD关注的是任务完成、风险控制和长期体验，不是迎合零散偏好。",
+        "“做一次调研就够了”：用户、场景和业务都会变化，UCD必须持续验证。",
+        "“它只属于UI设计”：真正的用户中心会影响需求定义、内容、流程、服务规则和组织协作。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "Human-Centred Design：更常见的标准术语，范围通常比 User-Centered Design 更广。",
+        "User Research：UCD 的起点，用来理解用户目标、行为与痛点。",
+        "Usability：关注有效性、效率和满意度，是 UCD 的核心评价维度。",
+        "Usability Testing：通过任务测试发现流程、界面和内容中的真实障碍。",
+        "Information Architecture：决定信息如何组织与被找到，直接影响任务完成效率。",
+        "Interaction Design：把需求转成可操作的流程、反馈和状态变化。",
+        "Accessibility：确保不同能力用户都能使用，是用户中心设计的重要边界条件。",
+        "Service Design：把界面外的流程、角色和触点纳入整体体验设计。",
+        "Design System：把经过验证的组件、规范和模式沉淀为可复用资产。",
+        "Participatory Design：强调用户与利益相关方直接参与共创，和 UCD 有交叉但不完全等同。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "GB/T 18978.210-2024 人-系统交互工效学 第210部分：以人为中心的交互系统设计",
+      "source": "国家市场监督管理总局、国家标准化管理委员会，2024-08-23发布，2025-03-01实施",
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=FD5086BA38B9D3FF1C69F9D6BFCE12D7"
+    },
+    {
+      "title": "ISO 9241-210:2019 Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems",
+      "source": "ISO，2019",
+      "url": "https://www.iso.org/standard/77520.html"
+    },
+    {
+      "title": "Human Centered Design (HCD)",
+      "source": "NIST",
+      "url": "https://www.nist.gov/human-centered-design"
+    },
+    {
+      "title": "Delivering a Digital-First Public Experience",
+      "source": "The White House, Office of Management and Budget，M-23-22，2023-09-22",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2023/09/M-23-22-Delivering-a-Digital-First-Public-Experience.pdf"
+    },
+    {
+      "title": "21st Century Integrated Digital Experience Act",
+      "source": "Congress.gov",
+      "url": "https://www.congress.gov/bill/115th-congress/house-bill/5759"
+    },
+    {
+      "title": "Design",
+      "source": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/design"
+    },
+    {
+      "title": "Home - GOV.UK Design System",
+      "source": "Government Digital Service，2026年持续更新",
+      "url": "https://design-system.service.gov.uk/"
+    }
+  ]
+}

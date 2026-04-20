@@ -1,0 +1,139 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 11, 2026",
+    "title": "模型蒸馏\nDistillation",
+    "definition": "把更强教师模型的行为压缩到更小学生模型中的训练方法。",
+    "definition_source": "定义来源：Hinton 等, arXiv:1503.02531；OpenAI official docs",
+    "summary": "模型蒸馏 = 教师信号 + 学生学习 + 小模型部署",
+    "cover_notes": [
+      "常见英文写法是 **Knowledge Distillation**，简称 **KD**。",
+      "它不等于 **量化** 或 **剪枝**；蒸馏强调把能力迁移到学生模型。",
+      "典型目标是 **更低延迟、更低成本、更小显存占用**。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是模型蒸馏？",
+      "body": "模型蒸馏通常指用一个更强的**教师模型**提供监督信号，再训练一个更小的**学生模型**去逼近它的行为。这个信号可以是输出概率分布、生成答案、中间表示，甚至多步推理轨迹。蒸馏的核心不是复制参数，而是把大模型的有效决策模式压缩成更易部署的模型，因此它常被用于小模型构建、边缘部署、企业私有化和高并发服务。",
+      "highlight": "本质上，模型蒸馏是在做**能力压缩**：尽量保留效果，明显降低部署成本。",
+      "list_title": "哪些情况通常属于模型蒸馏",
+      "items": [
+        "用大模型生成高质量答案，再把这些答案作为训练样本去训练更小模型。",
+        "让学生模型去匹配教师模型的**软标签**或概率分布，而不只学习最终正确答案。",
+        "把强推理模型的步骤、偏好或工具调用轨迹整理成数据，再训练小模型继承这类行为。"
+      ]
+    },
+    {
+      "type": "workflow",
+      "title": "模型蒸馏通常怎么做",
+      "subtitle": "流程并不神秘，但关键在于任务边界、数据质量和评测标准。",
+      "cards": [
+        {
+          "title": "1 明确教师与目标",
+          "body": "先选教师模型、目标任务和学生模型体积，定义成本与效果指标。"
+        },
+        {
+          "title": "2 采集蒸馏信号",
+          "body": "用代表性样本收集教师输出、分布、步骤或偏好数据。"
+        },
+        {
+          "title": "3 训练学生模型",
+          "body": "把任务损失与蒸馏损失结合，让学生同时学结果和行为模式。"
+        },
+        {
+          "title": "4 评测后部署",
+          "body": "比较准确率、延迟、显存和成本，再决定是否继续迭代。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF"]
+    },
+    {
+      "type": "phase_table",
+      "title": "概念辨析",
+      "columns": ["方法", "主要改动对象", "关键差异"],
+      "rows": [
+        [
+          "**模型蒸馏**",
+          "教师到学生的能力迁移",
+          "重点是把大模型行为压到小模型，通常需要重新训练学生模型。"
+        ],
+        [
+          "**微调**",
+          "现有模型的任务适配",
+          "重点是让模型更贴近某类任务或输出风格，不一定让模型变小。"
+        ],
+        [
+          "**量化 / 剪枝**",
+          "已有参数与结构",
+          "重点是直接压缩参数精度或删除冗余权重，更偏部署优化，常与蒸馏联用。"
+        ]
+      ],
+      "column_widths": [0.23, 0.22, 0.55]
+    },
+    {
+      "type": "text_block",
+      "title": "常见蒸馏信号",
+      "paragraphs": [
+        "**响应级蒸馏** 最常见。学生模型去拟合教师模型的输出分布、logits 或最终回答。它实现简单，适合分类、生成和指令跟随任务。",
+        "**表征级蒸馏** 更深入。学生不只学结果，还学教师中间层的隐藏状态、注意力或特征表示。这类方法通常信息更丰富，但训练设计更复杂。",
+        "**过程级蒸馏** 在推理模型时代更常见。教师模型的步骤、反思、工具调用路径或偏好排序都可能被整理成训练信号，用来把复杂行为迁移到更小模型。"
+      ],
+      "note_text": "蒸馏信号越丰富，学生越可能学到结构化能力；但数据清洗和治理难度也会同步上升。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "教师模型（Teacher Model）：在蒸馏中提供监督信号的强模型，决定学生主要学习什么。",
+        "学生模型（Student Model）：接受蒸馏训练的目标模型，通常更小、更快、更便宜。",
+        "软标签（Soft Labels）：教师输出的概率分布，比单一正确答案包含更多类别关系信息。",
+        "温度缩放（Temperature Scaling）：调节输出分布平滑程度的技术，常用于增强蒸馏信号。",
+        "KL 散度（KL Divergence）：比较教师与学生输出分布差异的常用损失函数。",
+        "微调（Fine-Tuning）：让模型适配具体任务或风格的训练方法，常与蒸馏配合使用。",
+        "量化（Quantization）：降低参数精度以减少显存和算力消耗，是另一类部署压缩手段。",
+        "剪枝（Pruning）：删除冗余权重、神经元或层的压缩方法，常在蒸馏后恢复性能。",
+        "合成数据（Synthetic Data）：由模型自动生成的训练样本，常是蒸馏数据集的重要来源。",
+        "小语言模型（Small Language Model）：参数更少、成本更低的模型形态，是蒸馏最常见的落地方向之一。",
+        "推理蒸馏（Reasoning Distillation）：把强推理模型的步骤模式或偏好迁移到小模型的蒸馏实践。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Distilling the Knowledge in a Neural Network",
+      "source": "Geoffrey Hinton, Oriol Vinyals, Jeff Dean, arXiv:1503.02531, 2015-03-09",
+      "url": "https://arxiv.org/abs/1503.02531"
+    },
+    {
+      "title": "Model Distillation in the API",
+      "source": "OpenAI, 2024-10-01",
+      "url": "https://openai.com/index/api-model-distillation/"
+    },
+    {
+      "title": "Early Access Terms",
+      "source": "OpenAI, 2024-12-20",
+      "url": "https://openai.com/policies/early-access-terms/"
+    },
+    {
+      "title": "DeepSeek-R1 Release",
+      "source": "DeepSeek API Docs, 2025-01-20",
+      "url": "https://api-docs.deepseek.com/news/news250120"
+    },
+    {
+      "title": "OpenAI Services Agreement",
+      "source": "OpenAI, updated 2025-12-01, effective 2026-01-01",
+      "url": "https://openai.com/en-US/policies/business-terms/"
+    },
+    {
+      "title": "Pruning and Distilling LLMs Using NVIDIA TensorRT Model Optimizer",
+      "source": "NVIDIA Technical Blog, 2025-10-07",
+      "url": "https://developer.nvidia.com/blog/pruning-and-distilling-llms-using-nvidia-tensorrt-model-optimizer/"
+    },
+    {
+      "title": "GPT-5.4 mini Model",
+      "source": "OpenAI API docs, snapshot gpt-5.4-mini-2026-03-17",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    }
+  ]
+}

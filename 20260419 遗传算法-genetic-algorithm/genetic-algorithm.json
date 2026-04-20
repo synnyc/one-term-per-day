@@ -1,0 +1,202 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 19, 2026",
+    "title": "遗传算法\nGenetic Algorithm",
+    "definition": "一种用选择、交叉、变异反复搜索解空间的群体式优化方法。",
+    "definition_source": "定义来源：MathWorks Global Optimization Toolbox；John H. Holland",
+    "summary": "遗传算法 = 编码表示 + 适应度评估 + 选择/交叉/变异",
+    "cover_notes": [
+      "它不是在“模拟真实生物学”，而是在借用进化机制组织搜索。",
+      "它擅长黑箱、离散、非凸或不可导问题，但通常不保证全局最优。",
+      "编码方式、适应度函数和参数设置，会直接影响收敛速度与结果稳定性。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "核心定义",
+      "body": "**遗传算法**（Genetic Algorithm, GA）是一类受生物进化启发的随机优化方法。它把候选解看作“个体”，把目标函数或综合评价函数看作“适应度”，再通过 **选择、交叉、变异** 在一代代种群中搜索更优解。与只沿单一路径迭代的算法不同，GA 同时维护一组候选解，因此常用于 **黑箱、离散、多峰、不可导或约束复杂** 的优化问题。它的本质不是复刻遗传学本身，而是用进化机制提升搜索的广度与跳出局部最优的能力。",
+      "highlight": "**核心不在“遗传”二字，而在“用种群多样性和随机变异组织全局搜索”。**"
+    },
+    {
+      "type": "bullet_list",
+      "title": "它更适合哪类问题",
+      "variant": "headline_list",
+      "items": [
+        "黑箱目标：如果只能输入参数再观察结果，难以写出可靠梯度，GA 往往比梯度法更容易直接上手。仿真优化、调度优化、结构参数寻优都属于这类问题。",
+        "离散与组合决策：当变量里混有顺序、整数、开关或编码规则时，GA 的表示方式更灵活。排产、路径规划、选址、特征选择都很常见。",
+        "多峰与强约束搜索：如果解空间里局部最优很多，单点法容易早早卡住。GA 通过维持种群多样性，更有机会在大范围内继续找解。"
+      ],
+      "note_label": "边界提醒：",
+      "note_text": "如果目标函数光滑、可导、维度高且梯度稳定，传统梯度法通常更快、更省评估成本。"
+    },
+    {
+      "type": "workflow",
+      "title": "遗传算法通常怎么运作",
+      "subtitle": "先表示解，再评估适应度，然后在保留优秀个体的同时不断重组和扰动候选解。",
+      "cards": [
+        {
+          "title": "1 编码与初始化",
+          "body": "先定义个体如何表示解，并生成初始种群。"
+        },
+        {
+          "title": "2 适应度评估",
+          "body": "逐个计算候选解的目标值或综合评分。"
+        },
+        {
+          "title": "3 选择父代",
+          "body": "更优个体更容易被保留和繁殖，但通常仍保留随机性。"
+        },
+        {
+          "title": "4 交叉与变异",
+          "body": "重组优秀片段，再用小扰动维持多样性。"
+        },
+        {
+          "title": "5 终止与输出",
+          "body": "达到代数、收敛阈值或计算预算后输出当前最优解。"
+        }
+      ],
+      "card_colors": ["#1D4ED8", "#D92D20", "#007000", "#7A5AF8", "#1D4ED8"]
+    },
+    {
+      "type": "phase_table",
+      "title": "它和相近优化方法怎么区分",
+      "columns": ["方法", "搜索方式", "更适合"],
+      "rows": [
+        [
+          "**遗传算法** GA",
+          "群体式随机搜索。通过选择、交叉、变异在一组候选解之间反复重组。",
+          "黑箱、多峰、离散或混合整数优化；解的表示方式比求导更关键的问题。"
+        ],
+        [
+          "**梯度下降** Gradient Descent",
+          "单点式局部搜索。沿梯度或近似梯度方向连续迭代。",
+          "可导、连续、大规模参数优化；神经网络训练等对效率要求很高的场景。"
+        ],
+        [
+          "**模拟退火** Simulated Annealing",
+          "单解式随机扰动。靠接受一定概率的“变差”跳出局部最优。",
+          "实现成本较低、变量规模适中、希望以较简单机制获得可行近优解的问题。"
+        ]
+      ],
+      "column_widths": [0.22, 0.33, 0.45]
+    },
+    {
+      "type": "case_compare",
+      "title": "同一类优化问题下，遗传算法和相近方法怎么选",
+      "scenario": {
+        "question": "一个工厂要优化生产排程：既要减少换线成本，又要控制延期，还带整数和顺序约束，目标函数不光滑，评估一次也不便宜，应该优先考虑什么？",
+        "setup": "这是典型的工程黑箱优化。可导信息弱，局部最优多，变量里又混有离散顺序决策。真正要比较的，不是谁“更先进”，而是谁更适配问题表示方式、计算预算和可行性约束。",
+        "materials_title": "这次重点看什么",
+        "materials": [
+          "变量既有整数也有顺序关系",
+          "单次评估成本不低，不能盲目穷举"
+        ],
+        "focus": "核心不是谁名气更大，而是谁更适配 **问题表示方式** 和 **计算预算**。"
+      },
+      "methods_title": "三种常见路径",
+      "methods": [
+        {
+          "name": "遗传算法",
+          "english": "Genetic Algorithm",
+          "definition": "以种群为单位搜索，靠选择、交叉、变异不断重组候选解。",
+          "result": "对混合整数、离散顺序和多峰目标通常更稳健，能在较大搜索空间里维持多样性。",
+          "strength": "最大优点是 **表示灵活**，对黑箱和复杂约束更友好。",
+          "best_for": "更适合排程、组合优化、特征选择、参数寻优等难以写出可靠梯度的问题。"
+        },
+        {
+          "name": "粒子群优化",
+          "english": "Particle Swarm Optimization",
+          "definition": "让一组粒子根据个体最优和群体最优位置更新速度与位置。",
+          "result": "在连续参数优化里常更轻量、调参更直观，但对强离散编码和复杂可行性维护通常不如 GA 自然。",
+          "strength": "最大优点是 **实现简洁、连续问题上常收敛较快**。",
+          "best_for": "更适合连续变量为主、约束相对清晰的黑箱参数优化。"
+        },
+        {
+          "name": "梯度法",
+          "english": "Gradient-based Method",
+          "definition": "依据目标函数梯度或近似梯度，沿局部下降方向迭代。",
+          "result": "如果目标可导且梯度稳定，效率通常最高；但在离散、不可导或多峰强约束问题上会明显受限。",
+          "strength": "最大优点是 **可导连续问题上的效率和规模化能力**。",
+          "best_for": "更适合神经网络训练、连续控制、可微建模等场景。"
+        }
+      ],
+      "field_order": ["definition", "result", "strength", "best_for"],
+      "method_colors": ["#1D4ED8", "#007000", "#D92D20"],
+      "note_label": "补充说明：",
+      "note_text": "实际工程里常把 GA 与局部搜索、启发式修复或仿真器并用，形成混合优化流程。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "常见误解与边界",
+      "variant": "headline_list",
+      "items": [
+        "不是“跑得久就一定更好”：种群过大、代数过多会显著增加评估成本。没有好的编码和适应度设计，时间只会放大低效搜索。",
+        "不是“随机”就等于“无规律”：GA 的随机性主要用于维持多样性和跳出局部最优。真正决定效果的，仍是表示方式、约束处理和选择/交叉/变异策略。",
+        "不是“天然全局最优”：GA 常能找到足够好的近优解，但一般不提供全局最优保证。工程上更关心的是 **可接受解 + 可承受成本**。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "适应度函数设计不当，算法就会稳定地朝错误目标优化。"
+    },
+    {
+      "type": "text_block",
+      "title": "标准、规范与官方语境",
+      "paragraphs": [
+        "John H. Holland 的《Adaptation in Natural and Artificial Systems》通常被视为遗传算法的基础著作，它把适应、选择和重组转化为可计算的搜索框架，也奠定了后续 GA 理论讨论的起点。",
+        "MathWorks 的官方文档把 GA 定义为一种 **随机、群体式** 优化方法，可处理有约束或无约束、连续或混合整数问题；标准流程包括初始化、适应度评估、精英保留、选择、交叉和变异。",
+        "从标准化语境看，ISO/IEC 22989:2022 提供的是 AI 通用术语框架，而遗传算法在工程实践中更多被当作一种优化方法族成员来使用。NIST 的相关研究则提示：**交叉率、变异率、种群规模等控制参数，会直接影响 GA 的稳定性与效果**。"
+      ],
+      "note_label": "补充说明：",
+      "note_text": "遗传算法本身没有明显的近期公共政策动态；与它更直接相关的权威信息，主要来自官方软件文档、基础著作、NIST 研究和 AI 通用术语标准。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "适应度函数（Fitness Function）：决定“好解”如何被评分，是 GA 成败的核心。",
+        "染色体编码（Chromosome Encoding）：把解表示成位串、整数串、实数向量或更复杂结构。",
+        "种群（Population）：同一代中的候选解集合，决定搜索的广度。",
+        "选择（Selection）：按适应度倾向保留更优个体，但通常保留一定随机性。",
+        "交叉（Crossover）：把两个父代的局部结构重组为新解。",
+        "变异（Mutation）：对个体做小幅随机扰动，用来补充多样性。",
+        "精英保留（Elitism）：让当前最优个体直接进入下一代，减少解退化。",
+        "粒子群优化（Particle Swarm Optimization）：另一类群体智能优化方法，常与 GA 比较。",
+        "模拟退火（Simulated Annealing）：单解式随机搜索方法，强调以概率跳出局部最优。",
+        "进化策略（Evolution Strategy）：与 GA 同属进化计算家族，更强调实数参数自适应。",
+        "遗传编程（Genetic Programming）：用进化方式搜索程序或表达式结构。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "What Is the Genetic Algorithm?",
+      "source": "MathWorks Global Optimization Toolbox 官方文档",
+      "url": "https://www.mathworks.com/help/gads/what-is-the-genetic-algorithm.html"
+    },
+    {
+      "title": "How the Genetic Algorithm Works",
+      "source": "MathWorks Global Optimization Toolbox 官方文档",
+      "url": "https://www.mathworks.com/help/gads/how-the-genetic-algorithm-works.html"
+    },
+    {
+      "title": "Adaptation in Natural and Artificial Systems",
+      "source": "The MIT Press, John H. Holland, 1992 edition",
+      "url": "https://mitpress.mit.edu/9780262581110/adaptation-in-natural-and-artificial-systems/"
+    },
+    {
+      "title": "Determining Relative Importance and Best Settings for Genetic Algorithm Control Parameters",
+      "source": "NIST, published 2014-09-25",
+      "url": "https://www.nist.gov/node/559751"
+    },
+    {
+      "title": "Robust Design of an Evolutionary Algorithm for Machining Optimization Problems",
+      "source": "NIST, published 2021-10-12",
+      "url": "https://www.nist.gov/publications/robust-design-evolutionary-algorithm-machining-optimization-problems"
+    },
+    {
+      "title": "ISO/IEC 22989:2022 Information technology — Artificial intelligence — Artificial intelligence concepts and terminology",
+      "source": "ISO/IEC JTC 1/SC 42, published 2022-07",
+      "url": "https://www.iso.org/standard/74296.html"
+    }
+  ]
+}

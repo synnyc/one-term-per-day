@@ -1,0 +1,158 @@
+﻿status	label_cn	label_en	label_current	type	group	importance	degree	id	note	sources
+keep	上下文压缩	Context Compression	上下文压缩	theme	主题词	88	10	node-上下文压缩		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	世界模型	World Model	世界模型	theme	主题词	88	10	node-世界模型		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	人在回路	Human in the Loop	人在回路	theme	主题词	100	12	node-人在回路		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json | D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	以用户为中心的设计	User-Centered Design	以用户为中心的设计	theme	主题词	85	9	node-以用户为中心的设计		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	可执行数字孪生	Executable Digital Twin	可执行数字孪生	theme	主题词	88	10	node-可执行数字孪生		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	思维树	Tree of Thoughts	思维树	theme	主题词	93	10	node-思维树		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json | D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	持久世界	Persistent World	持久世界	theme	主题词	88	10	node-持久世界		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	敏捷开发	Agile Development	敏捷开发	theme	主题词	93	10	node-敏捷开发		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json | D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	数据中心	Data Center	数据中心	theme	主题词	53	0	node-数据中心		D:\专题研究\one term per day\Archived\20260402 数据中心-Data Center\数据中心-Data Center.json
+keep	数据分区	Data Partitioning	数据分区	theme	主题词	88	10	node-数据分区		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	最小可行产品	MVP	最小可行产品	theme	主题词	93	10	node-最小可行产品		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json | D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	模型蒸馏	Distillation	模型蒸馏	theme	主题词	92	11	node-模型蒸馏		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	氛围编程	Vibe Coding	氛围编程	theme	主题词	68	0	node-氛围编程		D:\专题研究\one term per day\Archived\20260330 VibeCoding\20260330.json | D:\专题研究\one term per day\Archived\20260330 VibeCoding\vibe-coding-content.json
+keep	流式输出	Streaming Output	流式输出	theme	主题词	88	10	node-流式输出		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	贪心搜索	Greedy Search	贪心搜索	theme	主题词	53	0	node-贪心搜索		D:\专题研究\one term per day\Archived\20260331 贪心搜索-GreedySearch\greedysearch.json
+keep	邻避现象	NIMBY	邻避现象	theme	主题词	95	12	node-邻避现象		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	长链推理	CoT	长链推理	theme	主题词	86	8	node-长链推理		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json | D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	驾驭工程	Harness Engineering	驾驭工程	theme	主题词	88	10	node-驾驭工程		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	KL 散度	KL Divergence	KL 散度	related	相关词条	24	1	node-kl散度		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	上下文工程	Context Engineering	上下文工程	related	相关词条	32	2	node-上下文工程		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json | D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	主动学习	Active Learning	主动学习	related	相关词条	24	1	node-主动学习		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	互操作性	Interoperability	互操作性	related	相关词条	24	1	node-互操作性		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	交互设计	Interaction Design	交互设计	related	相关词条	24	1	node-交互设计		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	产品市场匹配	Product-Market Fit, PMF	产品市场匹配	related	相关词条	24	1	node-产品市场匹配		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	产品待办列表	Product Backlog	产品待办列表	related	相关词条	24	1	node-产品待办列表		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	人在环上	Human-on-the-Loop, HOTL	人在环上	related	相关词条	24	1	node-人在环上		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	人在环外	Human-out-of-the-Loop, HOOTL	人在环外	related	相关词条	24	1	node-人在环外		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	人工监督	Human Oversight	人工监督	related	相关词条	24	1	node-人工监督		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	人机协同	Human-AI Collaboration	人机协同	related	相关词条	24	1	node-人机协同		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	任务交接	Handoff	任务交接	related	相关词条	24	1	node-任务交接		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	仿真	Simulation	仿真	related	相关词条	24	1	node-仿真		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	仿真环境	Simulation Environment	仿真环境	related	相关词条	24	1	node-仿真环境		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	优化	Optimization	优化	related	相关词条	24	1	node-优化		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	会话制多人游戏	Session-based Multiplayer Game	会话制多人游戏	related	相关词条	24	1	node-会话制多人游戏		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	位置偏置	Position Bias	位置偏置	related	相关词条	24	1	node-位置偏置		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	信息架构	Information Architecture	信息架构	related	相关词条	24	1	node-信息架构		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	假设验证	Hypothesis Validation	假设验证	related	相关词条	24	1	node-假设验证		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	停止生成	Stop Generation	停止生成	related	相关词条	24	1	node-停止生成		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	元宇宙	Metaverse	元宇宙	related	相关词条	24	1	node-元宇宙		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	公众参与	Public Participation	公众参与	related	相关词条	24	1	node-公众参与		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	具身智能	Embodied Intelligence	具身智能	related	相关词条	24	1	node-具身智能		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	分区裁剪	Partition Pruning	分区裁剪	related	相关词条	24	1	node-分区裁剪		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	分区键	Partition Key	分区键	related	相关词条	24	1	node-分区键		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	分块传输	Chunked Transfer Encoding	分块传输	related	相关词条	24	1	node-分块传输		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	分步推理	Step-by-step Reasoning	分步推理	related	相关词条	24	1	node-分步推理		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json
+keep	分片	Sharding	分片	related	相关词条	24	1	node-分片		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	制造执行系统	MES	制造执行系统	related	相关词条	24	1	node-制造执行系统		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	刷新策略	Flush Strategy	刷新策略	related	相关词条	24	1	node-刷新策略		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	剪枝	Pruning	剪枝	related	相关词条	24	1	node-剪枝		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	压缩摘要	Compaction	压缩摘要	related	相关词条	24	1	node-压缩摘要		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	原型	Prototype	原型	related	相关词条	24	1	node-原型		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	参与式设计	Participatory Design	参与式设计	related	相关词条	24	1	node-参与式设计		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	反事实推演	Counterfactual Reasoning	反事实推演	related	相关词条	24	1	node-反事实推演		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	可用性	Usability	可用性	related	相关词条	24	1	node-可用性		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	可用性测试	Usability Testing	可用性测试	related	相关词条	24	1	node-可用性测试		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	可解释性	Explainability	可解释性	related	相关词条	24	1	node-可解释性		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	可访问性	Accessibility	可访问性	related	相关词条	24	1	node-可访问性		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	合成数据	Synthetic Data	合成数据	related	相关词条	32	2	node-合成数据		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json | D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	启发式搜索	Heuristic Search	启发式搜索	related	相关词条	24	1	node-启发式搜索		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	回顾会议	Retrospective	回顾会议	related	相关词条	24	1	node-回顾会议		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	土地利用冲突	Land-use Conflict	土地利用冲突	related	相关词条	24	1	node-土地利用冲突		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	基于人类反馈的强化学习	Reinforcement Learning from Human Feedback, RLHF	基于人类反馈的强化学习	related	相关词条	24	1	node-基于人类反馈的强化学习		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	多智能体	Multi-Agent	多智能体	related	相关词条	24	1	node-多智能体		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	多模态感知	Multimodal Perception	多模态感知	related	相关词条	24	1	node-多模态感知		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	大型多人在线角色扮演游戏	MMORPG	大型多人在线角色扮演游戏	related	相关词条	24	1	node-大型多人在线角色扮演游戏		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	子分区	Subpartitioning	子分区	related	相关词条	24	1	node-子分区		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	学生模型	Student Model	学生模型	related	相关词条	24	1	node-学生模型		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	实时数据	Real-Time Data	实时数据	related	相关词条	24	1	node-实时数据		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	审计日志	Audit Log	审计日志	related	相关词条	24	1	node-审计日志		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	小语言模型	Small Language Model	小语言模型	related	相关词条	24	1	node-小语言模型		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	少样本长链推理	Few-shot CoT	少样本长链推理	related	相关词条	24	1	node-少样本长链推理		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json
+keep	局部不受欢迎土地用途	LULU	局部不受欢迎土地用途	related	相关词条	24	1	node-局部不受欢迎土地用途		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	工具使用	Tool Use	工具使用	related	相关词条	24	1	node-工具使用		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	开发运维一体化	DevOps	开发运维一体化	related	相关词条	24	1	node-开发运维一体化		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	开放世界	Open World	开放世界	related	相关词条	24	1	node-开放世界		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	异常升级	Exception Escalation	异常升级	related	相关词条	24	1	node-异常升级		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	微调	Fine-Tuning	微调	related	相关词条	24	1	node-微调		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	思维图	Graph of Thoughts	思维图	related	相关词条	24	1	node-思维图		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	感知延迟	Perceived Latency	感知延迟	related	相关词条	24	1	node-感知延迟		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	护栏机制	Guardrails	护栏机制	related	相关词条	24	1	node-护栏机制		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	持续交付	Continuous Delivery, CD	持续交付	related	相关词条	24	1	node-持续交付		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	持续集成	Continuous Integration, CI	持续集成	related	相关词条	24	1	node-持续集成		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	控制指令	Control Command	控制指令	related	相关词条	24	1	node-控制指令		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	推理-行动框架	ReAct	推理-行动框架	related	相关词条	24	1	node-推理行动框架		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	推理蒸馏	Reasoning Distillation	推理蒸馏	related	相关词条	24	1	node-推理蒸馏		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	推理轨迹	Reasoning Trace	推理轨迹	related	相关词条	24	1	node-推理轨迹		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json
+keep	提示缓存	Prompt Caching	提示缓存	related	相关词条	24	1	node-提示缓存		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	提示词压缩	Prompt Compression	提示词压缩	related	相关词条	24	1	node-提示词压缩		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	提示词工程	Prompt Engineering	提示词工程	related	相关词条	24	1	node-提示词工程		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	提示词方法	Prompting	提示词方法	related	相关词条	24	1	node-提示词方法		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json
+keep	搜索	Search	搜索	related	相关词条	24	1	node-搜索		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	操作手册	Runbook	操作手册	related	相关词条	24	1	node-操作手册		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	敏捷短冲框架	Scrum	敏捷短冲框架	related	相关词条	24	1	node-敏捷短冲框架		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	教师模型	Teacher Model	教师模型	related	相关词条	24	1	node-教师模型		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	数字孪生	Digital Twin	数字孪生	related	相关词条	41	3	node-数字孪生		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json | D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json | D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	数据本地性	Data Locality	数据本地性	related	相关词条	24	1	node-数据本地性		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	智能体	Agent	智能体	related	相关词条	24	1	node-智能体		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	智能体式AI	Agentic AI	智能体式AI	related	相关词条	24	1	node-智能体式ai		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	智能体编排	Agent Orchestration	智能体编排	related	相关词条	24	1	node-智能体编排		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	智能体评测	Agent Evals	智能体评测	related	相关词条	24	1	node-智能体评测		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	服务器分片	Shard	服务器分片	related	相关词条	24	1	node-服务器分片		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	服务设计	Service Design	服务设计	related	相关词条	24	1	node-服务设计		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	束搜索	Beam Search	束搜索	related	相关词条	24	1	node-束搜索		D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	极限编程	Extreme Programming, XP	极限编程	related	相关词条	24	1	node-极限编程		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	检索增强生成	Retrieval-Augmented Generation	检索增强生成	related	相关词条	24	1	node-检索增强生成		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	概念验证	Proof of Concept, PoC	概念验证	related	相关词条	24	1	node-概念验证		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	模型预测控制	Model Predictive Control	模型预测控制	related	相关词条	24	1	node-模型预测控制		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	横向分区	Horizontal Partitioning	横向分区	related	相关词条	24	1	node-横向分区		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	注意力预算	Attention Budget	注意力预算	related	相关词条	24	1	node-注意力预算		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	测试版	Beta	测试版	related	相关词条	24	1	node-测试版		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	温度缩放	Temperature Scaling	温度缩放	related	相关词条	24	1	node-温度缩放		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	潜在空间动力学	Latent Space Dynamics	潜在空间动力学	related	相关词条	24	1	node-潜在空间动力学		D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	热点分区	Hot Partition	热点分区	related	相关词条	24	1	node-热点分区		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	状态同步	State Synchronization	状态同步	related	相关词条	24	1	node-状态同步		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	状态持久化	State Persistence	状态持久化	related	相关词条	24	1	node-状态持久化		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	环境影响评价	Environmental Impact Assessment, EIA	环境影响评价	related	相关词条	24	1	node-环境影响评价		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	环境正义	Environmental Justice	环境正义	related	相关词条	24	1	node-环境正义		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	生命周期管理	Information Lifecycle Management, ILM	生命周期管理	related	相关词条	24	1	node-生命周期管理		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	用户故事	User Story	用户故事	related	相关词条	24	1	node-用户故事		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	用户研究	User Research	用户研究	related	相关词条	24	1	node-用户研究		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	用户需求	User Needs	用户需求	related	相关词条	24	1	node-用户需求		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	监控与数据采集系统	SCADA	监控与数据采集系统	related	相关词条	24	1	node-监控与数据采集系统		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	看板	Kanban	看板	related	相关词条	24	1	node-看板		D:\专题研究\one term per day\20260414 敏捷开发-Agile Development\Agile Development.json
+keep	社会稳定风险评估	Social Stability Risk Assessment	社会稳定风险评估	related	相关词条	24	1	node-社会稳定风险评估		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	社区收益协议	Community Benefits Agreement	社区收益协议	related	相关词条	24	1	node-社区收益协议		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	程序正义	Procedural Justice	程序正义	related	相关词条	24	1	node-程序正义		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	精益创业	Lean Startup	精益创业	related	相关词条	24	1	node-精益创业		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	纵向分区	Vertical Partitioning	纵向分区	related	相关词条	24	1	node-纵向分区		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	结束标记	End-of-Stream Marker	结束标记	related	相关词条	24	1	node-结束标记		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	置信度阈值	Confidence Threshold	置信度阈值	related	相关词条	24	1	node-置信度阈值		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	聚簇	Clustering	聚簇	related	相关词条	24	1	node-聚簇		D:\专题研究\one term per day\20260415 数据分区-Data Partitioning\Data Partitioning.json
+keep	背压	Backpressure	背压	related	相关词条	24	1	node-背压		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	自动化偏误	Automation Bias	自动化偏误	related	相关词条	24	1	node-自动化偏误		D:\专题研究\one term per day\Archived\20260408 人在回路-Human in the Loop\Human in the Loop.json
+keep	自洽采样	Self-Consistency	自洽采样	related	相关词条	32	2	node-自洽采样		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json | D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json
+keep	虚拟世界	Virtual World	虚拟世界	related	相关词条	24	1	node-虚拟世界		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	规划	Planning	规划	related	相关词条	41	3	node-规划		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json | D:\专题研究\one term per day\Archived\20260405 思维树-Tree of Thoughts\Tree of Thoughts.json | D:\专题研究\one term per day\Archived\20260407  世界模型-World Model\World Model.json
+keep	记忆向量	Memory Vector	记忆向量	related	相关词条	24	1	node-记忆向量		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	设计系统	Design System	设计系统	related	相关词条	24	1	node-设计系统		D:\专题研究\one term per day\Archived\【作废】以用户为中心的设计-User-Centered Design\User-Centered Design.json
+keep	调用追踪	Tracing	调用追踪	related	相关词条	24	1	node-调用追踪		D:\专题研究\one term per day\Archived\20260406 驾驭工程-Harness Engineering\Harness Engineering.json
+keep	软提示	Soft Prompt	软提示	related	相关词条	24	1	node-软提示		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	软标签	Soft Labels	软标签	related	相关词条	24	1	node-软标签		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	边缘计算	Edge Computing	边缘计算	related	相关词条	24	1	node-边缘计算		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	连接保持	Keep-Alive	连接保持	related	相关词条	24	1	node-连接保持		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	邻利主义	YIMBY, Yes In My Backyard	邻利主义	related	相关词条	24	1	node-邻利主义		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	邻避主义	NIMBYism	邻避主义	related	相关词条	24	1	node-邻避主义		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	邻避设施	NIMBY Facility	邻避设施	related	相关词条	24	1	node-邻避设施		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	量化	Quantization	量化	related	相关词条	24	1	node-量化		D:\专题研究\one term per day\Archived\20260411 模型蒸馏-distillation\distillation.json
+keep	长上下文	Long Context	长上下文	related	相关词条	24	1	node-长上下文		D:\专题研究\one term per day\Archived\20260410 上下文压缩-Context Compression\Context Compression.json
+keep	长连接	Long-Lived Connection	长连接	related	相关词条	24	1	node-长连接		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	闭环控制	Closed-Loop Control	闭环控制	related	相关词条	24	1	node-闭环控制		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	阿尔法版本	Alpha	阿尔法版本	related	相关词条	24	1	node-阿尔法版本		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json
+keep	零样本长链推理	Zero-shot CoT	零样本长链推理	related	相关词条	24	1	node-零样本长链推理		D:\专题研究\one term per day\Archived\20260401 长链推理-CoT\CoT.json
+keep	预测性维护	Predictive Maintenance	预测性维护	related	相关词条	24	1	node-预测性维护		D:\专题研究\one term per day\Archived\20260404 可执行数字孪生-Executable Digital Twin\Executable Digital Twin.json
+keep	领域世界	Realm	领域世界	related	相关词条	24	1	node-领域世界		D:\专题研究\one term per day\20260413 持久世界-Persistent World\Persistent World.json
+keep	风险感知	Risk Perception	风险感知	related	相关词条	24	1	node-风险感知		D:\专题研究\one term per day\20260414 邻避现象-NIMBY\NIMBY.json
+keep	首字节时间	Time To First Byte, TTFB	首字节时间	related	相关词条	24	1	node-首字节时间		D:\专题研究\one term per day\Archived\20260403 流式输出-Streaming Output\Streaming Output.json
+keep	验证式学习	Validated Learning	验证式学习	related	相关词条	24	1	node-验证式学习		D:\专题研究\one term per day\Archived\20260409 最小可行产品-MVP\MVP.json

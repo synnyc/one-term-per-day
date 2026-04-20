@@ -1,0 +1,184 @@
+﻿{
+    "cover":  {
+                  "tag":  "每日一词 Apr. 10, 2026",
+                  "title":  "上下文压缩\nContext Compression",
+                  "definition":  "在不保留全部原始上下文的前提下，把长文本、历史对话或检索结果压缩成更短但仍保留关键信息的表示，再供大语言模型继续推理的方法。",
+                  "definition_source":  "定义来源：Anthropic Engineering，2025年；ACL 2025/2024 相关论文归纳",
+                  "summary":  "上下文压缩 = 保留高信号信息 + 减少 token + 尽量维持效果",
+                  "cover_notes":  [
+                                      "它不是统一标准术语，但已是 **长上下文 / Agent 工程** 中的常见实践概念。",
+                                      "常见别名包括 **Prompt Compression**、**Compaction**、压缩摘要、软记忆压缩。",
+                                      "它不等于 **RAG**，也不等于 **Prompt Caching**。"
+                                  ]
+              },
+    "sections":  [
+                     {
+                         "type":  "definition",
+                         "header_label":  "什么是上下文压缩？",
+                         "body":  "上下文压缩（**Context Compression**）指在大语言模型的输入窗口有限、推理成本较高或长上下文会带来噪声时，先把原始上下文中的高价值信息提取、重写、编码或聚合成更短表示，再把这份压缩结果交给模型继续生成或推理。它的目标不是简单“缩短文本”，而是尽量在更少 token 下保留**任务相关信息、推理线索和约束条件**。在工程实践里，它常被用于长对话续写、RAG 检索结果整理、Agent 多轮执行、长文档问答和示例压缩等场景。大模型虽然支持越来越长的上下文，但**上下文并不是越长越好**。随着 token 增加，成本、时延和注意力分散都会上升，真正关键的信息反而可能被淹没。Anthropic 在 2025 年的 context engineering 文章里就把上下文视为一种**有限资源**，强调需要持续整理和管理。上下文压缩解决的不是“模型完全看不下长文本”，而是“模型虽然能看，但看得更贵、更慢、也未必更准”。在很多任务里，经过良好压缩的 2 千 token，可能比原样塞入的 2 万 token 更有用。因此，上下文压缩既是**效率问题**，也是**信号密度问题**。好的压缩会提高关键信息占比；差的压缩则会丢掉证据、扭曲约束或破坏推理链。",
+                         "list_title":  "常见的四种压缩方式",
+                         "items":  [
+                                       "抽取式压缩：从原文里挑出最相关的句子、段落或证据片段，尽量少改写，强调可追溯。",
+                                       "生成式压缩：把长上下文改写成更短摘要、结构化笔记或任务提纲，强调紧凑与可读。",
+                                       "连续表示压缩：把上下文压成**软提示、记忆向量或嵌入表示**，强调节省 token 与可复用。",
+                                       "任务感知压缩：围绕当前问答、RAG 或 Agent 目标决定保留什么，强调任务相关性。"
+                                   ]
+                     },
+                     {
+                         "type":  "case_compare",
+                         "title":  "一个案例看四种压缩方式",
+                         "scenario":  {
+                                          "question_label":  "案例问题",
+                                          "question":  "做一款工业控制柜时，急停按钮周围的安全间距和标识要求应该怎么查？",
+                                          "setup":  "假设一个工业设计辅助系统收到这类提问。系统检索到了多份规范文本、企业内部设计准则和历史项目说明，总长度约 12000 token，已经偏长，不适合原样全部塞给主模型。",
+                                          "materials_title":  "系统拿到的材料",
+                                          "materials":  [
+                                                            "机械安全相关国家标准节选",
+                                                            "电气控制柜设计规范条文",
+                                                            "企业内部人机工程设计准则",
+                                                            "历史项目中的审图意见与整改说明"
+                                                        ],
+                                          "focus":  "这个案例的关键任务不是泛泛概括规范，而是定位“急停按钮周围到底要看哪些条文、哪些尺寸与标识要求直接相关、哪些内容只是背景信息”。"
+                                      },
+                         "methods_title":  "四种压缩方式在同一案例里的差异",
+                         "methods":  [
+                                         {
+                                             "name":  "抽取式压缩",
+                                             "english":  "Extractive Compression",
+                                             "result":  "优先保留原文里的关键条文，比如急停按钮位置、可达性、安全间距、颜色标识、安装高度等直接相关句段，并尽量保留出处。",
+                                             "strength":  "**证据链最清楚**，设计师后续能直接回到规范原文核查。",
+                                             "risk":  "压缩后仍可能偏长，而且不同文件里的条件分散，主模型还要自己再拼起来。",
+                                             "best_for":  "需要引用规范原文、做审图说明或形成可追溯设计依据的场景。",
+                                             "definition":  "从原文中挑出最相关句子、段落或证据片段，尽量少改写。"
+                                         },
+                                         {
+                                             "name":  "生成式压缩",
+                                             "english":  "Generative Compression",
+                                             "result":  "把多份规范改写成一段简短设计提示，例如“急停按钮应位于易触达位置，周围需保持无遮挡操作空间，并使用高对比红黄标识”。",
+                                             "strength":  "**最紧凑、最好读**，设计师能很快抓住主要要求。",
+                                             "risk":  "如果压缩器理解错了例外条件，或者把“需主管审批”写成“事后补批也可”，就会把错误一起带进后续回答。",
+                                             "best_for":  "更看重快速理解和初步设计提示、对逐条引用要求不高的辅助场景。",
+                                             "definition":  "把长上下文改写成更短摘要、结构化笔记或任务提纲。"
+                                         },
+                                         {
+                                             "name":  "连续表示压缩",
+                                             "english":  "Continuous Compression",
+                                             "result":  "把这批规范文本编码成**软提示或记忆向量**，再让主模型基于这份稠密表示回答“急停按钮该怎么设计”。",
+                                             "strength":  "在 token 成本上最省，适合系统长期重复处理同类工业规范问答。",
+                                             "risk":  "**可解释性和审计性最弱**，人很难直接检查“它到底保留了哪几条制度”。",
+                                             "best_for":  "高频、稳定、可离线训练的工业知识助手，而不是一次性的人工核规范。",
+                                             "definition":  "不再输出自然语言，而是把上下文压成**软提示、记忆向量或嵌入表示**。"
+                                         },
+                                         {
+                                             "name":  "任务感知压缩",
+                                             "english":  "Task-Aware Compression",
+                                             "result":  "围绕“急停按钮周围的安全间距和标识要求”这个具体问题，只保留与按钮布局、可达性、警示标识、安装位置直接相关的条文，并主动丢掉柜体散热、线缆编号、门锁结构等无关内容。",
+                                             "strength":  "**最贴合当前任务**，通常能最快得到可用答案。",
+                                             "risk":  "前提是压缩器真的理解了任务目标；如果用户后面追问“那高铁改签呢？”，可能还得重新压一次。",
+                                             "best_for":  "面向明确设计问题的问答、规范检索和工业设计辅助流程。",
+                                             "definition":  "压缩器会根据当前问答、RAG 或 Agent 任务目标来决定保留什么。"
+                                         }
+                                     ],
+                         "note_text":  "如果这个系统最终要落到设计审查或合规复核，通常会优先用“抽取式 + 任务感知”混合方案：既保留规范出处，又只保留和当前设计问题直接相关的信息。"
+                     },
+                     {
+                         "type":  "phase_table",
+                         "title":  "概念辨析",
+                         "columns":  [
+                                         "概念",
+                                         "主要动作",
+                                         "关键区别"
+                                     ],
+                         "rows":  [
+                                      [
+                                          "**上下文压缩**",
+                                          "缩短输入但尽量保留任务有效信息",
+                                          "核心目标是用更少 token 维持下游任务表现。"
+                                      ],
+                                      [
+                                          "**普通摘要**",
+                                          "概括文本主要内容",
+                                          "更关注内容概述，不一定针对具体下游任务优化。"
+                                      ],
+                                      [
+                                          "**RAG**",
+                                          "先检索再补充上下文",
+                                          "它解决的是“找什么”，上下文压缩解决的是“送进去之前怎么压”。"
+                                      ],
+                                      [
+                                          "**Prompt Caching**",
+                                          "复用重复前缀的计算结果",
+                                          "它减少重复计算，但**并不改变输入内容本身**，因此不等于压缩。"
+                                      ]
+                                  ],
+                         "column_widths":  [
+                                               0.22,
+                                               0.25,
+                                               0.53
+                                           ]
+                     },
+                     {
+                         "type":  "bullet_list",
+                         "title":  "什么时候最有价值",
+                         "items":  [
+                                       "长对话和长任务：Agent 连续运行时，历史轨迹会快速膨胀；这时需要**压缩旧上下文、保留关键状态**。",
+                                       "RAG 场景：检索结果常常很多，但真正有用的信息只占一部分；先压缩可以提高信号密度。",
+                                       "高成本场景：当 token 成本、时延或上下文窗口都成为瓶颈时，上下文压缩往往是直接有效的工程手段。"
+                                   ],
+                         "note_text":  "如果任务强依赖逐字措辞、法律条文原句或精确证据链，压缩幅度就要更保守。"
+                     },
+                     {
+                         "type":  "bullet_list",
+                         "title":  "相关联词条",
+                         "items":  [
+                                       "上下文工程（Context Engineering）：围绕模型输入窗口持续组织、筛选和维护信息的工程实践；上下文压缩是其中的重要手段。",
+                                       "提示词压缩（Prompt Compression）：更偏向压缩提示词、示例和输入文本，通常可视为上下文压缩的一个具体子类。",
+                                       "长上下文（Long Context）：指模型处理超长输入的能力；上下文压缩常用于缓解长上下文带来的成本和噪声问题。",
+                                       "压缩摘要（Compaction）：把接近窗口上限的历史上下文压成高保真摘要，再开启新一轮上下文。",
+                                       "检索增强生成（Retrieval-Augmented Generation）：先检索外部知识再送入模型；上下文压缩常用于整理检索回来的长材料。",
+                                       "软提示（Soft Prompt）：用连续向量而非自然语言 token 承载提示信息，是连续表示压缩的一种形式。",
+                                       "记忆向量（Memory Vector）：把较长上下文编码成稠密向量表示，供后续推理阶段继续调用。",
+                                       "注意力预算（Attention Budget）：模型对上下文的有效关注能力可视为有限资源；上下文压缩本质上是在节约这部分预算。",
+                                       "位置偏置（Position Bias）：长上下文里，模型对不同位置的信息关注并不均匀；压缩常被用来提升关键信息密度。",
+                                       "提示缓存（Prompt Caching）：复用重复前缀的计算结果以降低成本；它优化的是计算复用，不是内容压缩。"
+                                   ]
+                     }
+                 ],
+    "references":  [
+                       {
+                           "title":  "Effective context engineering for AI agents",
+                           "source":  "Anthropic Engineering, 2025-09-29",
+                           "url":  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+                       },
+                       {
+                           "title":  "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+                           "source":  "ACL Anthology, EMNLP 2023",
+                           "url":  "https://aclanthology.org/2023.emnlp-main.825/"
+                       },
+                       {
+                           "title":  "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+                           "source":  "ACL Anthology, ACL 2024",
+                           "url":  "https://aclanthology.org/2024.acl-long.91/"
+                       },
+                       {
+                           "title":  "Adapting Language Models to Compress Contexts",
+                           "source":  "OpenReview, EMNLP 2023",
+                           "url":  "https://openreview.net/forum?id=kp1U6wBPXq"
+                       },
+                       {
+                           "title":  "RECOMP: Improving Retrieval-Augmented LMs with Context Compression and Selective Augmentation",
+                           "source":  "OpenReview, ICLR 2024",
+                           "url":  "https://openreview.net/forum?id=mlJLVigNHp"
+                       },
+                       {
+                           "title":  "Pretraining Context Compressor for Large Language Models with Embedding-Based Memory",
+                           "source":  "ACL Anthology, ACL 2025",
+                           "url":  "https://aclanthology.org/2025.acl-long.1394/"
+                       },
+                       {
+                           "title":  "Prompt caching",
+                           "source":  "OpenAI API Docs",
+                           "url":  "https://platform.openai.com/docs/guides/prompt-caching"
+                       }
+                   ]
+}

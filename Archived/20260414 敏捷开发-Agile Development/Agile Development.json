@@ -1,0 +1,107 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 14, 2026",
+    "title": "敏捷开发\nAgile Development",
+    "definition": "一种以小步交付、持续反馈和快速调整为核心的软件开发方式。",
+    "definition_source": "定义来源：Agile Manifesto；GOV.UK GovS 005: Digital",
+    "summary": "敏捷开发 = 迭代交付 + 用户反馈 + 持续改进",
+    "cover_notes": ["用短周期可验证交付替代一次性大规模押注"]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "核心定义",
+      "body": "**敏捷开发** 是一类以 **迭代、增量、协作、持续反馈** 为核心的软件开发方式。它不把需求、设计、开发、测试和发布严格切成一次性顺序阶段，而是把工作拆成较小单元，按短周期持续交付可用结果，再根据用户反馈、业务变化和技术发现快速调整。它强调 **工作软件、跨职能协作、响应变化、持续改进**，常见实现路径包括 **Scrum（敏捷开发框架）**、**Kanban（看板方法）**、**XP（极限编程）** 等，但这些框架都不等于敏捷本身。"
+    },
+    {
+      "type": "workflow",
+      "title": "敏捷团队通常怎么运作",
+      "subtitle": "重点不是“按部就班做完一整套”，而是持续把目标拆小、交付、获取反馈，再快速调整。",
+      "cards": [
+        {
+          "title": "1 明确目标",
+          "body": "先确认用户问题、业务目标和本轮最重要的价值，再维护 **待办列表**。"
+        },
+        {
+          "title": "2 切分迭代",
+          "body": "把需求拆成可在短周期完成的增量，只承诺当前周期真正能完成的部分。"
+        },
+        {
+          "title": "3 同步开发测试",
+          "body": "开发、测试、代码评审和集成尽量前移，减少到最后才集中验收。"
+        },
+        {
+          "title": "4 评审与验证",
+          "body": "用演示、用户反馈、数据和缺陷结果验证这次交付是否真正解决问题。"
+        },
+        {
+          "title": "5 回顾与重排",
+          "body": "复盘流程与协作问题，重排优先级，再进入下一轮迭代。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF", "#D92D20"]
+    },
+    {
+      "type": "text_block",
+      "title": "案例分析：1亿用户认证平台的敏捷重构",
+      "paragraphs": [
+        "日本大型移动通信运营商 NTT DOCOMO**NTT DOCOMO**在云上重建面向 **1亿用户** 的认证基础设施和 API 集成平台。这样的项目天然适合 **敏捷开发**：一方面，它是核心软件平台，稳定性要求高、接口多、改动牵连大；另一方面，团队又不可能先把所有技术细节和未来需求一次性锁死，再花很长时间憋出一个最终版本。",
+        "团队没有把整个平台当成一个一次性交付的大工程，而是把认证能力、接口能力和平台能力拆成更小的开发单元，边开发、边发布、边验证，再把反馈带回下一轮迭代。做出来的不是一份厚计划书，而是一套可以持续演进的 **云原生认证与 API 平台**。",
+        "采用敏捷开发的策略效益也很显著：**开发速度提升 4 倍**，**部署频率提升到原来的 4 到 10 倍**，**开发成本约下降 40%**。这正是敏捷开发最容易被误解、但也最关键的一点：它不是为了“看起来灵活”，而是为了让复杂软件系统更快交付、更早验证、更低风险地持续改进。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "常见误解",
+      "items": [
+        "**敏捷 ≠ 无计划**：计划仍然存在，只是从一次性长周期计划，改成滚动规划和短周期承诺。",
+        "**敏捷 ≠ 只做 Scrum 仪式**：站会、迭代、回顾只是手段；如果没有真实交付和反馈闭环，就不算真正敏捷。",
+        "**敏捷 ≠ 不写文档**：在合规、安全、交接和运维场景里，必要文档依然重要；关键是文档服务于交付，而不是替代交付。"
+      ]
+    },
+    {
+      "type": "text_block",
+      "title": "标准与治理语境",
+      "paragraphs": [
+        "**《Manifesto for Agile Software Development》** 和其十二项原则，是敏捷开发最常见的思想起点。它强调个人与互动、工作软件、客户协作和响应变化，但并没有把敏捷限制成某一种固定流程。",
+        "在公共治理语境里，**GOV.UK《Government Functional Standard GovS 005: Digital》** 把 agile 视为一组框架与技术的总称，强调 **协作、优先级管理、迭代增量交付和时间盒**，并提出数字服务应在合适情形下默认优先采用敏捷交付。",
+        "在工程规范层面，**NIST SP 800-218《SSDF》** 明确指出安全实践应嵌入任何软件生命周期实现之中；这意味着敏捷开发不能把“迭代快”当作忽略安全、质量和供应链治理的理由。与此同时，**ISO/IEC 29110-5-4:2025** 已把 **Agile software development guidelines** 写入国际标准，说明敏捷并不等于“轻流程”或“弱治理”。"
+      ],
+      "note_label": "治理视角：",
+      "note_text": "成熟的敏捷开发通常是 **快速交付 + 工程约束 + 可审计治理** 同时成立，而不是只强调“快”。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "Scrum（敏捷开发框架）：中文通常不硬译，直接写 Scrum；它用角色、事件和工件组织迭代交付。",
+        "看板（Kanban）：通过可视化流程与限制在制品提升流动效率，常与敏捷结合使用。",
+        "极限编程（Extreme Programming, XP）：强调结对编程、TDD、持续集成等工程实践，是敏捷的重要技术流派。",
+        "DevOps（开发运维一体化）：把开发、测试、部署和运维连成闭环，补上敏捷“交付到运行”的最后一段。",
+        "持续集成（Continuous Integration, CI）：频繁合并代码并自动验证，是敏捷团队保持小步快跑的基础设施。",
+        "持续交付（Continuous Delivery, CD）：让软件随时保持可发布状态，使增量交付真正可落地。",
+        "用户故事（User Story）：用用户价值描述需求，便于团队拆分、估算和排序。",
+        "产品待办列表（Product Backlog）：敏捷团队持续排序和切分工作的核心清单。",
+        "最小可行产品（Minimum Viable Product, MVP）：先验证关键假设，再决定是否扩展范围，与敏捷的小步验证逻辑相通。",
+        "回顾会议（Retrospective）：定期检查团队协作、流程和工程实践，推动持续改进。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Manifesto for Agile Software Development",
+      "source": "Agile Manifesto Authors, 2001",
+      "url": "https://agilemanifesto.org/"
+    },
+    {
+      "title": "Government Functional Standard - GovS 005: Digital (HTML)",
+      "source": "GOV.UK, Government Digital Service / Central Digital and Data Office, 2023-03-20; updated 2024-07-15",
+      "url": "https://www.gov.uk/government/publications/government-functional-standard-govs-005-digital/government-functional-standard-govs-005-digital-html"
+    },
+    {
+      "title": "AWS Case Study: NTT DOCOMO, INC.",
+      "source": "Amazon Web Services, accessed 2026-04-13",
+      "url": "https://aws.amazon.com/solutions/case-studies/ntt-docomo-2024/"
+    }
+  ]
+}

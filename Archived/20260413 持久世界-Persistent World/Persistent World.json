@@ -1,0 +1,234 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 13, 2026",
+    "title": "持久世界\nPersistent World",
+    "definition": "在用户离线后仍可被再次访问、并保留关键状态与变化结果的数字世界。",
+    "definition_source": "定义来源：European Commission，2025；Unity Docs",
+    "summary": "持久世界 = 持续存在的空间 + 可继承的状态 + 可累积的后果",
+    "cover_notes": [
+      "它不等于 **开放世界**；地图再大，若会话结束即重置，也不是典型持久世界。",
+      "关键不在“永远在线”，而在 **世界状态可持续存在并被再次访问**。",
+      "常见载体：**MMORPG、沙盒社区、UGC 虚拟空间、部分 XR 空间计算场景**。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是持久世界？",
+      "body": "持久世界（**Persistent World**）通常指一种不会随着单个用户下线而“整局结束”的数字环境。它的核心不是画面是否宏大，而是 **世界状态是否能被保存、继承或继续演化**。在这类系统中，建筑、资源、角色进度、任务结果、社交关系、权限设置或经济数据，往往不会在一次会话结束后全部清空。用户稍后再次进入时，面对的仍是同一个世界的延续，而不是一张被完全重置的新地图。这个概念最早主要用于 **MUD / MMORPG / 虚拟世界** 语境，今天也常被扩展到 UGC 平台、实时协作空间、部分 XR 环境与新一代在线沙盒服务。更严格地理解，**持久世界** 讨论的不是“多人在线”这么简单，而是 **一个共享世界能否跨越多次会话继续存在**。它关注的也不只是角色存档，而是三类内容：**人是否还能回到同一个世界、世界本身是否还在、过去行为是否还产生后果**。少了其中任何一层，持久性都会变弱。它也不要求“什么都永远不变”。运营活动会刷新，版本会更新，地图也可能重做。关键判断标准是：**更新之后，用户历史是否仍被承认，世界是否仍具有连续性**。如果每次都像新开一局，那就不是持久世界。判断边界上，最容易混淆的对象是 **开放世界** 和 **在线多人游戏**。前者强调空间结构，后者强调联网方式；只有当状态和后果能跨会话延续时，它们才进一步接近持久世界。",
+      "highlight": "抓住本质：**世界会留下来，人的行为也会留下痕迹**。",
+      "list_title": "哪些情况通常属于持久世界",
+      "items": [
+        "多人在线世界中，用户离线后，角色进度、地形改动、道具或任务状态仍被保留。",
+        "沙盒社区或 UGC 空间中，用户搭建的建筑、权限、经济数据和社交关系可长期存在。",
+        "长生命周期的 realm / shard / server 中，用户可随时进出，同一世界状态持续被继承。"
+      ]
+    },
+    {
+      "type": "text_block",
+      "title": "起源与演变",
+      "paragraphs": [
+        "这个概念的源头通常追溯到 **1979年** 的 **MUD（Multi-User Dungeon）**。Roy Trubshaw 和 Richard Bartle 在英国埃塞克斯大学做出的这类文本多人世界，把“共享空间、多人同时在线、状态可以持续存在”放到了同一个系统里。那时的持久性还很朴素，但已经出现了后来所有持久世界的核心骨架：**世界不因单个玩家离开而结束**。",
+        "进入 **1980年代到1990年代**，MUD、MOO 和 BBS 游戏把这个思路不断扩展。持久世界开始不只是“多人聊天加冒险”，而逐渐变成一种设计原则：角色要能回来，地点要能继续访问，世界里的变化要能被后来的玩家接住。到了 **1997年的《网络创世纪》（Ultima Online）**、**1998年的《无尽的任务》（EverQuest）** 和 **2004年的《魔兽世界》（World of Warcraft）**，图形化 MMORPG 把“持续运行的世界”真正带进大众互联网。",
+        "**2003年** 上线的 **第二人生（Second Life）** 又把这个概念往前推了一步。它弱化了传统任务和战斗，转而突出 **身份、场所、交易、社群和用户创造内容** 的长期存在。也正因为如此，持久世界不再只是游戏设计术语，而开始接近 **社会空间、经济空间和虚拟基础设施** 的概念。",
+        "近两年，这条线又明显往政策和产业层延伸。**2025年3月31日**，欧盟委员会发布 **Virtual Worlds Toolbox**，把虚拟世界中的权利、安全、网络安全和数字素养放进同一框架；**2025年12月11日**，欧盟委员会宣布启动 **European Partnership for Virtual Worlds**，计划在 **2025年至2027年** 提供最高 **2亿欧元** Horizon Europe 资金，并由产业侧追加至少同等投入；**2026年2月3日**，欧盟又举行 **Brokerage Event: Virtual Worlds and Web 4.0**，直接围绕新一轮项目征集组织对接。",
+        "这说明“持久世界”今天已经不只是游戏里的一个玩法标签，而是在 **虚拟世界、Web 4.0、沉浸式平台与数字治理** 语境中被重新理解。它的重心也从“如何让世界持续存在”，逐步扩展到“如何让一个长期存在的数字世界 **可建设、可治理、可互操作、可持续运营**”。"
+      ],
+      "note_label": "放在时间线上看：",
+      "note_text": "持久世界经历了从 **文本多人空间**，到 **图形化 MMORPG**，再到 **虚拟世界平台与政策议题** 的扩展过程。它的外观不断变化，但核心一直是 **共享世界的连续性**。"
+    },
+    {
+      "type": "phase_table",
+      "title": "持久性通常分成三个层次",
+      "columns": ["层次", "保留什么", "如果缺少会怎样"],
+      "rows": [
+        [
+          "**游戏持久**",
+          "事件、任务、计时器或系统流程继续推进",
+          "用户下线后，世界像按下暂停键；回来时只能接回静止状态。"
+        ],
+        [
+          "**世界持久**",
+          "地图、建筑、资源点、领地和空间可继续访问",
+          "用户虽有存档，但面对的不是同一个世界，而是被重置或新建的副本。"
+        ],
+        [
+          "**数据持久**",
+          "角色、物品、日志、经济记录和关键状态可恢复",
+          "一旦服务器关闭、迁移或故障，世界历史容易丢失，持久性只剩表面体验。"
+        ]
+      ],
+      "column_widths": [0.2, 0.34, 0.46]
+    },
+    {
+      "type": "case_compare",
+      "title": "四个典型案例",
+      "scenario": {
+        "question": "同样是“下线后还能回来”，四类产品分别把什么留下来了？",
+        "setup": "这四个案例覆盖主题乐园式 MMORPG、单分片沙盒、建造型 Realm 和社交型虚拟世界。它们都与持久世界有关，但持久的对象并不相同。",
+        "focus": "真正的区别不在“能不能继续玩”，而在 **哪些状态被保留、哪些后果会扩散到其他用户**。"
+      },
+      "methods_title": "四个代表性案例",
+      "methods": [
+        {
+          "name": "魔兽世界",
+          "english": "World of Warcraft",
+          "tag": "角色型持久",
+          "image": "case_images/wow.png",
+          "highlights": [
+            "任务线保留",
+            "公会关系延续",
+            "拍卖行持续运转",
+            "副本按规则刷新"
+          ],
+          "caption": "重点是 **角色与服务持久**，不是所有场景永久不变。"
+        },
+        {
+          "name": "星战前夜",
+          "english": "EVE Online",
+          "tag": "系统型持久",
+          "image": "case_images/eve.png",
+          "highlights": [
+            "市场价格联动",
+            "战争损失可追溯",
+            "联盟边界变化",
+            "共享宇宙历史"
+          ],
+          "caption": "重点是 **共享后果持久**，玩家行为会进入后续系统因果。"
+        },
+        {
+          "name": "我的世界 Realms",
+          "english": "Minecraft Realms",
+          "tag": "世界型持久",
+          "image": "case_images/minecraft-realms.png",
+          "highlights": [
+            "建筑长期存在",
+            "地形改动保留",
+            "资源变化延续",
+            "房主离线可访问"
+          ],
+          "caption": "重点是 **地图与建造结果持久**，最直观体现“世界没有重开”。"
+        },
+        {
+          "name": "第二人生",
+          "english": "Second Life",
+          "tag": "社交型持久",
+          "image": "case_images/second-life.png",
+          "highlights": [
+            "身份形象长期存在",
+            "土地与场所保留",
+            "用户内容延续",
+            "虚拟经济持续"
+          ],
+          "caption": "重点是 **空间、身份与经济持久**，不只是传统任务或战斗。"
+        }
+      ],
+      "method_colors": ["#0000FF", "#D92D20", "#007000", "#8B5CF6"],
+      "note_label": "一句话看懂：",
+      "note_text": "**星战前夜（EVE Online）** 更接近“强系统持久”，**我的世界 Realms（Minecraft Realms）** 更接近“世界文件持久”，**魔兽世界（World of Warcraft）** 更偏“角色与服务持久”，**第二人生（Second Life）** 则突出“空间、身份与经济持久”。",
+      "variant": "image_cards",
+      "image_height": 250,
+      "image_fit": "cover"
+    },
+    {
+      "type": "text_block",
+      "title": "案例详解：为什么 星战前夜（EVE Online） 常被拿来讲持久世界",
+      "paragraphs": [
+        "第一，它把大量玩家放进 **同一个长期运行的宏观宇宙**。这意味着很多变化不是“只对我可见”的个人存档，而是会进入共享环境。市场价格、矿产供给、航线安全、联盟关系和领土控制，都会互相牵连。对持久世界来说，这很关键，因为它把“我留了一个进度”升级成“我改动了一个大家共用的世界”。",
+        "第二，它的持久性强在 **后果会扩散**。在 EVE 里，一场大战不只是当场打完就结束。舰船损失会影响工业订单，工业又会影响矿物价格，价格再影响补给与战略选择；联盟边界变化会改变通行风险、商业中心和玩家迁徙。也就是说，很多行为不会停留在局部，而是进入更长的因果链。这正是持久世界最核心的地方之一：**过去不是被记录下来而已，而是继续影响未来**。",
+        "第三，它也说明了一个常被误解的问题：**强持久世界不等于绝对不刷新**。EVE 仍然有服务器维护、版本更新、数值平衡和局部规则设计，世界也不是“完全不可干预”的自然生态。但这些变化通常不会抹掉玩家长期积累的历史关系和系统后果。换句话说，真正的持久世界不是从不更新，而是 **更新之后，历史仍然有效**。这也是为什么 EVE 经常被当成“持久世界”概念最强的一类案例。"
+      ],
+      "note_label": "概念价值：",
+      "note_text": "这个案例能帮助区分两件事：**有存档** 不等于 **有持久世界**；只有当存档进一步变成共享后果，持久性才真正变强。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "建设难点",
+      "items": [
+        "状态一致性：多人同时编辑、战斗、交易或建造时，世界状态必须可同步、可回滚、可恢复，否则“持久”会变成“混乱”。",
+        "治理与安全：持久世界通常伴随用户生成内容、身份关系、虚拟资产和长期社群，因此更需要 **审核、权限、反作弊和数据保护**。",
+        "成本与运维：长生命周期服务意味着持续的服务器、存储、备份、热更新和故障恢复投入，难点往往不在首发，而在长期运营。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "真正难做的不是把世界“开起来”，而是让它 **长期稳定、可治理、可扩展地存在下去**。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "虚拟世界（Virtual World）：持久世界的上位概念之一，强调可居住、可互动的数字空间。",
+        "大型多人在线角色扮演游戏（MMORPG）：最典型的持久世界应用形态，角色、经济和社交关系都会长期延续。",
+        "开放世界（Open World）：常被混淆的相近概念，重点在空间开放，不必然具有持久状态。",
+        "会话制多人游戏（Session-based Multiplayer Game）：与持久世界相对，通常以单局匹配和局后重置为主。",
+        "领域世界（Realm）：Unity 等平台中的实现术语，指长生命周期、可持续访问的世界实例。",
+        "服务器分片（Shard）：大型在线世界常用的分片概念，不同 shard 可以承载不同持久状态。",
+        "状态持久化（State Persistence）：数据库与服务端设计中的核心能力，是持久世界成立的技术前提。",
+        "数字孪生（Digital Twin）：与现实对象同步的数字映射，若进一步支持多人长期交互，也可能表现出持久世界特征。",
+        "元宇宙（Metaverse）：更宏观的社会技术叙事，通常把持久世界视为基础组成部分。",
+        "互操作性（Interoperability）：多个世界之间共享身份、资产或数据的能力，是持久世界进一步扩展的重要方向。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MUD | electronic game by Trubshaw and Bartle",
+      "source": "Britannica, accessed 2026-04-08",
+      "url": "https://www.britannica.com/topic/MUD-electronic-game-by-Trubshaw-and-Bartle"
+    },
+    {
+      "title": "Frequently Asked Questions (FAQ) on virtual worlds",
+      "source": "European Commission, 2025",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/frequently-asked-questions-faq-virtual-worlds"
+    },
+    {
+      "title": "Sessions",
+      "source": "Unity Docs, Persistent Worlds / Realms",
+      "url": "https://docs.unity.com/persistent-worlds/en/manual/realms/sessions"
+    },
+    {
+      "title": "Persistence",
+      "source": "Unity Docs, Persistent Worlds / Realms",
+      "url": "https://docs.unity.com/persistent-worlds/en/manual/realms/persistence"
+    },
+    {
+      "title": "Commission launches \u0027Virtual Worlds Toolbox\u0027 to help citizens explore new digital spaces",
+      "source": "European Commission, 2025-03-31",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-launches-virtual-worlds-toolbox-help-citizens-explore-new-digital-spaces"
+    },
+    {
+      "title": "European Commission launches European Partnership for Virtual Worlds",
+      "source": "European Commission, 2025-12-11",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/european-commission-launches-european-partnership-virtual-worlds-0"
+    },
+    {
+      "title": "Brokerage event: Virtual Worlds and Web 4.0",
+      "source": "European Commission / Virtual Worlds Association, 2026-01-23",
+      "url": "https://digital-strategy.ec.europa.eu/en/events/brokerage-event-virtual-worlds-and-web-40"
+    },
+    {
+      "title": "Realms Servers for Bedrock \u0026 Java: Play Minecraft Online with Friends",
+      "source": "Minecraft official site",
+      "url": "https://www.minecraft.net/en-us/realms"
+    },
+    {
+      "title": "A History of EVE Database Server Hardware",
+      "source": "EVE Online, 2022-04-19",
+      "url": "https://www.eveonline.com/news/view/a-history-of-eve-database-server-hardware"
+    },
+    {
+      "title": "Official Site | Second Life - Virtual Worlds, Virtual Reality, VR, Avatars, and Free 3D Chat",
+      "source": "Second Life official site",
+      "url": "https://www.secondlife.com/"
+    },
+    {
+      "title": "Welcome to World of Warcraft!",
+      "source": "Blizzard Entertainment, World of Warcraft official site",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/news/20151237/welcome-to-world-of-warcraft"
+    },
+    {
+      "title": "A Second Life 15th Birthday Message from Ebbe",
+      "source": "Linden Lab, 2018-06-19",
+      "url": "https://community.secondlife.com/news/featured-news/a-second-life-15th-birthday-message-from-ebbe-r3161/"
+    }
+  ]
+}

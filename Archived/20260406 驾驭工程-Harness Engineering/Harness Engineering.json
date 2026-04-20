@@ -1,0 +1,134 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 06, 2026",
+    "title": "驾驭工程\nHarness Engineering",
+    "definition": "围绕大模型搭建上下文、工具、评测、护栏与反馈回路，使智能体可持续、可验证、可控执行任务的系统工程。",
+    "definition_source": "定义来源：Anthropic Engineering，2026-03-24；结合 Anthropic 2025-11-26、2025-09-29 与 OpenAI official docs 归纳",
+    "summary": "驾驭工程 = 上下文管理 + 工具编排 + 评测闭环 + 安全护栏"
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是驾驭工程？",
+      "body": "驾驭工程（**Harness Engineering**）不是现成的标准术语，而是智能体工程近一年快速成形的一种实践概括。它关注的重点，已经不再是单条 prompt 怎么写，也不只是上下文怎么补，而是如何把模型、工具、状态、记忆、评测、护栏、handoff 和人工介入组织成一个**完整的控制系统**。Harness Engineering 本质上是在回答一个更工程化的问题：当模型进入真实任务后，谁来规定它怎么运行、什么时候停、出了错怎么退、结果如何被验证。",
+      "highlight": "它不是输入优化，而是围绕智能体搭建一套可控、可验、可交接的运行控制系统。"
+    },
+    {
+      "type": "text_block",
+      "title": "从Prompt Engineering到Harness Engineering",
+      "paragraphs": [
+        "如果回看这几年大模型应用的变化，最早火起来的是**提示词工程（Prompt Engineering）**。大概在 2022 到 2024 年，大家最关心的是怎么把一句话写好，让模型一次就答得更准。所以那几年流行 few-shot、chain-of-thought、角色设定，说到底都是在优化**“这一轮怎么问”**。",
+        "到了 2025 年，大家慢慢发现，只改一条 prompt 已经不够了。Andrej Karpathy 和 Shopify CEO Tobi Lutke 都开始强调**上下文工程（Context Engineering）**。重点从**“怎么提问”**变成了**“模型在这一刻能看到什么”**。历史对话、相关文件、工具说明、检索结果、记忆状态，这些都会影响模型下一步怎么判断、怎么行动。",
+        "但如果任务很长，还要反复调用工具、跨很多轮执行，光把上下文准备好也还是不够。到了 2025 年末到 2026 年，讨论又进一步转向**harness design**。这时真正重要的，已经不是模型看到了什么，而是**整个系统怎么跑起来**：任务怎么拆，工具怎么管，出错怎么退，结果怎么验，什么时候交给人。也就是说，在真实应用里，模型当然重要，但很多时候，真正决定系统能不能稳定落地的，是外层这套**Harness**。"
+      ]
+    },
+    {
+      "type": "phase_table",
+      "title": "迄今为止大模型应用工程的三阶段演进",
+      "columns": ["阶段", "时间", "核心点"],
+      "rows": [
+        ["Prompt Engineering", "2022-2024", "精心构造单次指令"],
+        ["Context Engineering", "2025", "为每个决策点动态构建上下文"],
+        ["Harness Engineering", "2026 年 2 月起", "设计完整的控制系统"]
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "它解决的核心问题",
+      "variant": "headline_list",
+      "items": [
+        "长任务失焦：任务一长，模型容易遗忘约束、偏离目标或反复试错。驾驭工程通过上下文整理、阶段目标和状态记录，让任务链条保持连续。",
+        "工具失控：模型会调用工具，不代表会安全调用工具。驾驭工程要补上权限、参数校验、失败兜底和停止条件，避免错误动作直接落地。",
+        "自评失真：模型常能给出看似合理的解释，却不一定真的完成任务。驾驭工程强调外部评测、轨迹记录和可复现实验，而不是只看模型自述。",
+        "Demo 难落地：能演示一次，不等于能稳定运行一周。驾驭工程面向的是持续执行、异常恢复、交接协作和治理要求。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "“Harness” 在这里更接近运行支架、控制壳层和验证框架，不是单一组件名。"
+    },
+    {
+      "type": "workflow",
+      "title": "Harness 改进飞轮",
+      "subtitle": "它更像一个持续迭代的改进飞轮，不是一次设计完就结束的静态流程。",
+      "cards": [
+        {
+          "title": "1 Agent 犯错",
+          "body": "产出不符合预期"
+        },
+        {
+          "title": "2 人类诊断原因",
+          "body": "分析原因是什么"
+        },
+        {
+          "title": "3 改进 Harness",
+          "body": "优化提示词/工具/流程"
+        },
+        {
+          "title": "4 Agent 下次不再犯同样的错",
+          "body": "系统性地消灭该类问题"
+        },
+        {
+          "title": "5 新的错误出现",
+          "body": "但整体效果已提升"
+        },
+        {
+          "title": "6 循环继续",
+          "body": "持续改进、越转越好"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF", "#D92D20"]
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "Context Engineering：负责组织模型可见的信息，是驾驭工程的基础层。",
+        "Prompt Engineering：更聚焦提示词写法，范围小于驾驭工程。",
+        "Agent Orchestration：强调多步骤或多代理调度，是驾驭工程的重要组成。",
+        "Tool Use：模型调用外部系统的能力，需要由驾驭工程加上边界与规则。",
+        "Guardrails：用于限制风险输出、越权操作和不合规行为。",
+        "Agent Evals：用可复现评测检验智能体是否真的完成任务。",
+        "Tracing：记录调用链和运行轨迹，便于复盘、调试和审计。",
+        "Handoff：在代理之间或代理与人之间交接任务与上下文。",
+        "Human-in-the-Loop：把人工审批或复核嵌入执行链条，降低高风险错误。",
+        "Runbook：把执行规则、异常处理和升级路径写成可操作规范。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Harness design for long-running application development",
+      "source": "Anthropic Engineering，2026-03-24",
+      "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+    },
+    {
+      "title": "Effective harnesses for long-running agents",
+      "source": "Anthropic Engineering，2025-11-26",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    },
+    {
+      "title": "Effective context engineering for AI agents",
+      "source": "Anthropic Engineering，2025-09-29",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "title": "A practical guide to building agents",
+      "source": "OpenAI official docs",
+      "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+    },
+    {
+      "title": "Agent evals",
+      "source": "OpenAI official docs",
+      "url": "https://platform.openai.com/docs/guides/agent-evals"
+    },
+    {
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "source": "NIST AI 600-1，2024",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "title": "ISO/IEC 42001:2023 Information technology - Artificial intelligence - Management system",
+      "source": "ISO/IEC 42001:2023",
+      "url": "https://www.iso.org/standard/81230.html"
+    }
+  ]
+}

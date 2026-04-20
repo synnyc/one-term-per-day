@@ -1,0 +1,186 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 05, 2026",
+    "title": "思维树\nTree of Thoughts",
+    "definition": "让大模型把中间推理当作可扩展节点，进行分支探索、节点评估与回退搜索的求解框架。",
+    "definition_source": "定义来源：NeurIPS 2023 论文《Tree of Thoughts》",
+    "summary": "ToT = 思路分支 + 节点评估 + 搜索回退",
+    "cover_notes": [
+      "常写作 **ToT**，通常被视为 **CoT** 的搜索化扩展。",
+      "更适合需要 **规划、试错、搜索** 的复杂任务。",
+      "重点不在“写更长”，而在“保留多条候选路径并比较”。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是思维树？",
+      "body": "**思维树**（Tree of Thoughts, ToT）是一种面向大语言模型的推理框架。它把中间推理片段视为可扩展的“thought”节点，不再只沿着一条线性链路继续生成，而是允许模型在同一阶段提出多条候选思路，对这些分支进行**打分、投票、筛选或剪枝**，再继续向下展开。这样，求解过程就从单链推理变成了树状搜索，更适合处理需要规划、尝试和回退的任务。",
+      "highlight": "它的本质，是把“推理”变成一个可搜索、可比较、可回退的状态空间。",
+      "list_title": "哪些情况更接近 ToT 而不是普通 CoT",
+      "items": [
+        "同一问题同时保留多条候选思路，而不是只沿一条链继续写下去。",
+        "中途会对分支进行价值判断，再决定哪些路径继续展开。",
+        "允许回退重试，错误分支可以被剪掉，不必一条路走到底。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "它比 CoT 多了什么",
+      "variant": "headline_list",
+      "items": [
+        "多分支：**CoT** 通常是一条链式推理。**ToT** 会在关键节点生成多条候选思路，保留备选路径。",
+        "有评估：ToT 不只生成内容，还要评估当前节点是否值得继续。评估可以来自模型自评、投票或启发式规则。",
+        "有搜索：它更像在状态空间中找路。常见策略包括 **BFS**、**DFS** 或带启发式的选择。",
+        "可回退：当当前路径效果差时，系统可以停止扩展该分支，转去探索其他候选。这样更适合带试错性质的任务。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "ToT 不是“更长的 CoT”，而是“带搜索机制的 CoT”。"
+    },
+    {
+      "type": "workflow",
+      "title": "ToT 一般怎么运作",
+      "subtitle": "核心不是把答案写长，而是把中间状态组织成可搜索的树。",
+      "cards": [
+        {
+          "title": "1 生成候选",
+          "body": "围绕当前状态生成若干条可能的下一步思路。"
+        },
+        {
+          "title": "2 评估节点",
+          "body": "判断每条思路的质量、可行性或到达目标的潜力。"
+        },
+        {
+          "title": "3 选择分支",
+          "body": "保留高价值路径，低价值路径停止扩展或直接剪枝。"
+        },
+        {
+          "title": "4 继续展开",
+          "body": "对保留下来的节点继续生成下一层 thought，必要时回退。"
+        },
+        {
+          "title": "5 汇总答案",
+          "body": "从较优路径中整理最终解答，给出结果或方案。"
+        }
+      ],
+      "card_colors": [
+        "#0000FF",
+        "#D92D20",
+        "#007000",
+        "#0000FF",
+        "#D92D20"
+      ]
+    },
+    {
+      "type": "phase_table",
+      "title": "CoT、ToT 与 ReAct 的区别",
+      "columns": [
+        "方法",
+        "核心结构",
+        "更适合什么任务"
+      ],
+      "rows": [
+        [
+          "CoT",
+          "单链分步推理。一般不保留备选分支。",
+          "算术、解释、结构较清楚的推理题。"
+        ],
+        [
+          "ToT",
+          "树状探索 + 节点评估 + 剪枝或回退。",
+          "需要规划、试错、搜索的复杂任务。"
+        ],
+        [
+          "ReAct",
+          "推理与行动交替。边想边调用工具或环境。",
+          "检索、工具使用、交互式代理任务。"
+        ]
+      ],
+      "column_widths": [
+        0.18,
+        0.36,
+        0.46
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "典型收益与主要限制",
+      "items": [
+        "成功率更高：当任务本身像搜索问题时，ToT 往往比单链推理更容易找到可行解。",
+        "成本更高：它通常需要更多轮生成、评估和筛选，**推理时延** 与 **调用成本** 都会上升。",
+        "依赖评估质量：如果节点打分不准，优质分支可能被过早剪掉，结果反而变差。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "不是所有任务都适合 ToT。任务越需要前瞻、比较和回退，收益通常越明显。"
+    },
+    {
+      "type": "text_block",
+      "title": "标准、政策与近期语境",
+      "paragraphs": [
+        "“思维树”本身不是国家标准中的独立术语，但它属于 **人工智能系统推理与规划** 的方法范畴。术语层面可参考 **GB/T 41867-2022《信息技术 人工智能 术语》** 和 **ISO/IEC 22989:2022** 这类上位定义文件。",
+        "当 ToT 被用于面向公众的生成式 AI 服务、自动化决策或 agentic systems 时，讨论重点会从“能否解题”扩展到 **可追溯性、风险控制、人类监督**。这与 **NIST AI RMF 1.0** 和《**生成式人工智能服务管理暂行办法**》强调的治理方向一致。",
+        "在国内监管语境下，2026 年 1 月国家网信办继续发布生成式人工智能服务备案公告，说明多步推理方法一旦进入公共服务场景，最终仍会落到 **服务边界、备案管理、内容标识与责任归属** 这些落地问题上。"
+      ],
+      "note_label": "补充说明：",
+      "note_text": "ToT 是一种方法框架，不是某一家模型独占的功能，也不是标准名称。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "长链推理 CoT：ToT 的直接前序概念，把复杂问题拆成线性步骤。",
+        "自洽性 Self-Consistency：对多条推理链进行投票，可与 ToT 的分支评估结合。",
+        "ReAct：把推理与行动结合，常用于需要调用工具的代理系统。",
+        "搜索 Search：ToT 的底层思想之一，本质上是在状态空间里找更优路径。",
+        "启发式搜索 Heuristic Search：用评分函数决定优先扩展哪些分支。",
+        "规划 Planning：在执行前先看几步、先比几种方案，正是 ToT 擅长的场景。",
+        "束搜索 Beam Search：保留若干高分候选继续展开，与 ToT 的剪枝思想相近。",
+        "思维图 Graph of Thoughts：比树更一般的推理结构，允许更复杂的节点关系。",
+        "多智能体 Multi-Agent：可把不同分支交给不同代理并行探索。",
+        "Agentic AI：把推理、工具、记忆和行动串成系统，ToT 可作为其中的推理模块。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "source": "NeurIPS 2023, OpenReview",
+      "url": "https://openreview.net/forum?id=5Xc1ecxO1h"
+    },
+    {
+      "title": "princeton-nlp/tree-of-thought-llm",
+      "source": "Princeton NLP, GitHub",
+      "url": "https://github.com/princeton-nlp/tree-of-thought-llm"
+    },
+    {
+      "title": "GB/T 41867-2022《信息技术 人工智能 术语》",
+      "source": "国家市场监督管理总局、国家标准化管理委员会，2022年",
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=195F522C14AD9A1A0094FF66D0B1EF1B"
+    },
+    {
+      "title": "ISO/IEC 22989:2022 Information technology — Artificial intelligence — Artificial intelligence concepts and terminology",
+      "source": "ISO/IEC 22989:2022",
+      "url": "https://www.iso.org/standard/74296.html"
+    },
+    {
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "source": "NIST, 2023",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "title": "生成式人工智能服务管理暂行办法",
+      "source": "工业和信息化部，2023年",
+      "url": "https://www.miit.gov.cn/zcfg/qtl/art/2023/art_f4e8f71ae1dc43b0980b962907b7738f.html"
+    },
+    {
+      "title": "国家互联网信息办公室关于发布2025年生成式人工智能服务已备案信息的公告",
+      "source": "中央网络安全和信息化委员会办公室，2026-01-09",
+      "url": "https://www.cac.gov.cn/2026-01/09/c_1769688009588554.htm"
+    },
+    {
+      "title": "NIST Information Technology Laboratory AI Webinar Series: Building Measurement Probes into Agentic AI Ecosystems",
+      "source": "NIST, 2026-04-07",
+      "url": "https://www.nist.gov/news-events/events/2026/04/nist-information-technology-laboratory-ai-webinar-series-building"
+    }
+  ]
+}

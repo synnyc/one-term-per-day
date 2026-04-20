@@ -1,0 +1,120 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 15, 2026",
+    "title": "数据集划分\nDataset Split",
+    "definition": "把同一批样本按用途拆成训练集、验证集和测试集，用于训练、调参和最终评估。",
+    "definition_source": "定义来源：Google Machine Learning Crash Course；scikit-learn 官方文档",
+    "summary": "数据集划分 = 训练 + 调参 + 最终检验",
+    "cover_notes": [
+      "**Validation Set** 用于选模型和调超参数，不是最终成绩单。",
+      "**Test Set** 应尽量只在最后使用，避免被“反向调参”。",
+      "没有唯一固定比例；关键是 **独立、代表性、无泄漏**。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是数据集划分？",
+      "body": "**数据集划分** 是机器学习中的基础做法：把原始数据按用途拆成不同子集。最常见的是 **训练集**、**验证集** 和 **测试集**。训练集用于让模型学习参数；验证集用于比较方案、选择特征、调整超参数和观察过拟合；测试集用于在开发基本结束后，评估模型对 **未见样本** 的真实泛化能力。它的核心不是“机械切比例”，而是确保不同阶段看到的数据 **职责分离、边界清楚、互不泄漏**。",
+      "highlight": "**训练集负责学习，验证集负责选择，测试集负责最后证明。**",
+      "note_text": "Google ML Crash Course 明确建议把原始数据拆成 **training / validation / test** 三部分，而不是只分成训练集和测试集。"
+    },
+    {
+      "type": "phase_table",
+      "title": "三类数据集各自做什么",
+      "columns": ["数据集", "主要用途", "什么时候不该用它"],
+      "rows": [
+        [
+          "**训练集** Training Set",
+          "用于拟合模型参数，让模型从样本中学习模式。",
+          "不应用它单独证明模型泛化能力。训练分数高，不代表真实效果好。"
+        ],
+        [
+          "**验证集** Validation Set",
+          "用于模型选择、超参数调优、早停、阈值选择和方案比较。",
+          "不应被当成最终对外成绩。反复使用后，它也会被“用旧”。"
+        ],
+        [
+          "**测试集** Test Set",
+          "用于开发基本结束后的最终评估，检验模型对未见数据的表现。",
+          "不应用来反复指导调参；否则它会逐步失去独立性。"
+        ]
+      ],
+      "column_widths": [0.24, 0.31, 0.45]
+    },
+    {
+      "type": "workflow",
+      "title": "标准使用流程",
+      "subtitle": "先训练，再用验证集迭代，最后才看测试集。",
+      "cards": [
+        {
+          "title": "1 划分数据",
+          "body": "先按任务特点做随机、分层或时间切分，保证三部分边界独立。"
+        },
+        {
+          "title": "2 用训练集学习",
+          "body": "模型只在训练集上拟合参数，预处理统计量也应从训练集获得。"
+        },
+        {
+          "title": "3 用验证集选择",
+          "body": "比较特征、模型结构、超参数和停止时机，防止只盯训练分数。"
+        },
+        {
+          "title": "4 用测试集定稿",
+          "body": "在方案基本锁定后做一次最终评估，作为更接近真实泛化的结果。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF"]
+    },
+    {
+      "type": "bullet_list",
+      "title": "如何合理地划分数据集之间的比例",
+      "items": [
+        "常见起点是 **70/15/15**、**80/10/10** 或 **80/20**；真正决定比例的，是总样本量、类别分布、任务风险和是否还要做交叉验证。",
+        "数据量较大时，训练集通常可以占更高比例，因为模型更需要足够样本学习；但验证集和测试集仍要保留到足以稳定评估，不能小到指标剧烈波动。",
+        "数据量较小时，机械切出三份可能会让每份都太小。这时常用 **交叉验证**、重复抽样或单独保留最终测试集，以减少一次切分带来的偶然性。",
+        "分类任务要关注 **类别平衡**，时间序列要关注 **时间顺序**，用户级样本要关注 **同源样本隔离**。比例只是表面，切分规则是否符合任务结构更重要。"
+      ],
+      "note_label": "实务建议：",
+      "note_text": "先从一个可解释的基准比例开始，再根据 **样本量是否充足、类别是否失衡、指标是否稳定** 调整，而不是先追求固定数字。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "训练集（Training Set）：用于拟合模型参数，是模型学习的样本来源。",
+        "验证集（Validation Set）：用于调参、选模型、早停和比较实验方案。",
+        "测试集（Test Set）：用于开发后期的最终评估，检验真实泛化能力。",
+        "数据泄漏（Data Leakage）：未来信息或测试信息误入训练流程，导致评估结果虚高。",
+        "过拟合（Overfitting）：模型记住训练样本细节，导致对新样本表现变差。",
+        "分层抽样（Stratified Sampling）：按类别比例切分数据，避免小类在子集中失真。",
+        "交叉验证（Cross-Validation）：在数据较少时重复划分与评估，减少单次划分偶然性。",
+        "早停（Early Stopping）：根据验证集指标决定何时停止训练，抑制过拟合。",
+        "泛化（Generalization）：模型在未见数据上的表现能力，是划分数据集要检验的核心。",
+        "时间切分（Time-based Split）：按时间顺序划分训练、验证、测试，常用于时序预测。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Datasets: Dividing the original dataset",
+      "source": "Google for Developers, Machine Learning Crash Course, 2025",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+    },
+    {
+      "title": "Overfitting",
+      "source": "Google for Developers, Machine Learning Crash Course, 2025",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    },
+    {
+      "title": "train_test_split - sklearn.model_selection.train_test_split",
+      "source": "scikit-learn stable documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html"
+    },
+    {
+      "title": "ISO/IEC 23053:2022 - Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML)",
+      "source": "ISO/IEC 23053:2022",
+      "url": "https://www.iso.org/standard/74438.html"
+    }
+  ]
+}

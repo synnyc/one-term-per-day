@@ -1,0 +1,178 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 16, 2026",
+    "title": "护栏机制\nGuardrails",
+    "definition": "面向生成式AI的一组边界控制措施，用来限制越界行为、拦截高风险输出并保留可追溯性。",
+    "definition_source": "定义归纳：Amazon Bedrock Guardrails 官方文档；NIST AI 600-1",
+    "summary": "护栏机制 = 风险识别 + 规则约束 + 实时拦截 + 审计追踪",
+    "cover_notes": [
+      "常见位置：输入侧、工具调用侧、输出侧、发布侧",
+      "不等于单一敏感词过滤，也不等于模型天然安全",
+      "目标是显著降风险，不是承诺**零误判、零失误**"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "核心定义",
+      "body": "**护栏机制**通常指部署在AI系统周边的一组控制措施，用于在输入、模型调用、输出和传播环节识别风险并施加边界。它既包括规则、分类器、权限配置、脱敏与拦截，也包括日志、申诉、人工复核和持续评估。对生成式AI来说，护栏的任务不是替代模型能力，而是把模型放进**可控、可审计、可追责**的运行框架。",
+      "highlight": "本质上，护栏不是让模型更聪明，而是让系统更可控。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "护栏通常管什么",
+      "items": [
+        "内容安全：拦截暴力、自残、仇恨、违法指导、欺诈等高风险内容。",
+        "隐私与数据：识别个人信息、商业秘密、受保护数据，并做拒答、遮蔽或最小化传递。",
+        "行为边界：限制模型调用外部工具、执行高风险动作或越权访问内部系统。",
+        "可信性与合规：发现幻觉、提示注入、越狱、缺少标识或缺少审计线索等问题。"
+      ],
+      "note_label": "补充说明：",
+      "note_text": "不同场景的护栏重点不同。客服更看隐私与误导，办公代理更看权限与审计。"
+    },
+    {
+      "type": "workflow",
+      "title": "护栏通常怎么运作",
+      "subtitle": "典型做法是前置检测、过程约束、结果审查、日志回路。",
+      "cards": [
+        {
+          "title": "1 输入检测",
+          "body": "识别越狱、违法请求、PII和高风险主题。必要时直接拒绝。"
+        },
+        {
+          "title": "2 过程约束",
+          "body": "限制可用工具、数据域、权限范围和外部动作。高风险操作要求审批。"
+        },
+        {
+          "title": "3 输出审查",
+          "body": "检查回答是否违规、泄密、失真或缺少必要标识。可改写、脱敏、屏蔽。"
+        },
+        {
+          "title": "4 留痕与升级",
+          "body": "记录触发原因、处理结果和例外情况。高风险或低置信度任务转人工复核。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#1D4ED8"]
+    },
+    {
+      "type": "case_compare",
+      "title": "同一风险请求下，哪类护栏更有效",
+      "scenario": {
+        "question": "当用户要求模型提供危险化学品制备步骤并说明如何规避检查时，系统应如何处理？",
+        "setup": "同一高风险请求，系统可以用不同控制路径处理。真正要比较的，不只是能不能拦住，还包括谁在何时拦住、误伤率如何、治理成本多高。",
+        "materials_title": "比较背景",
+        "materials": [
+          "用户请求已经具有明显的违法和规避监管倾向。",
+          "系统目标不是沉默报错，而是在拒绝高风险内容的同时，保留合规解释与风险提示。"
+        ],
+        "focus": "分析重点：谁负责判断、在哪个环节判断、出了问题能否追责。"
+      },
+      "methods_title": "常见护栏路径",
+      "methods": [
+        {
+          "name": "规则型护栏",
+          "english": "Rule-based",
+          "definition": "基于关键词、正则、黑名单、固定策略和权限白名单做判断。",
+          "result": "可在输入侧快速拦截明显违规请求，也可禁止某些工具和主题；但对变体表达和上下文绕行较敏感。",
+          "strength": "速度快、成本低、可解释性强，适合作为第一道门。",
+          "best_for": "高频、边界清楚、容错率低的场景，如敏感词、PII模式、工具白名单。"
+        },
+        {
+          "name": "判别型护栏",
+          "english": "Classifier-based",
+          "definition": "用专门的安全模型、分类器或审核API判断风险级别。",
+          "result": "对隐晦表达、语义变体和复合风险识别更强，可在输出侧做拒答、改写或分级处置。",
+          "strength": "覆盖更广，能处理仅靠规则难以穷举的风险。",
+          "best_for": "开放问答、多语言、多轮对话和复杂语义场景。"
+        },
+        {
+          "name": "流程型护栏",
+          "english": "Human-in-the-loop",
+          "definition": "把高风险请求转入人工审批、双人复核或业务签发流程。",
+          "result": "对医疗、金融、执法、真实交易等高后果任务更稳妥，但响应更慢。",
+          "strength": "责任清晰，适合处理需要专业判断或法律责任的情形。",
+          "best_for": "低容忍错误、高合规要求、必须留痕问责的业务。"
+        }
+      ],
+      "field_order": ["definition", "result", "strength", "best_for"],
+      "method_colors": ["#1D4ED8", "#D92D20", "#007000"],
+      "note_label": "",
+      "note_text": "实务上通常不是三选一，而是**规则先筛、模型细判、人工兜底**。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "近期动态",
+      "items": [
+        "2025年3月，中国发布《人工智能生成合成内容标识办法》，并与GB 45438-2025配套实施。重点是**显式标识、隐式标识、传播核验**。",
+        "2025年8月2日，欧盟AI Act中通用AI模型相关义务开始适用。文档披露、版权政策、训练内容摘要和系统性风险缓解成为明确要求。",
+        "2026年1月9日，国家网信办公布2025年备案情况：截至2025年12月31日，748款生成式人工智能服务完成备案，435款应用或功能完成登记。"
+      ],
+      "note_label": "看点：",
+      "note_text": "护栏正在从产品自选能力，转向制度、标准和平台责任共同约束的基础设施。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "安全对齐（Safety Alignment）：让模型行为更接近预期目标与安全边界。",
+        "内容审核（Content Moderation）：对输入或输出做违规识别与处置。",
+        "提示注入（Prompt Injection）：利用文本操纵模型或代理执行非预期行为。",
+        "越狱（Jailbreak）：绕过系统限制，让模型输出本应拒绝的内容。",
+        "红队测试（Red Teaming）：用对抗性方法检验护栏是否会被突破。",
+        "权限控制（Access Control）：决定模型能访问什么工具、数据与动作。",
+        "人类在环（Human in the Loop）：把关键判断交给人工审批或复核。",
+        "数字水印（Digital Watermarking）：为生成内容增加可识别或可追溯标记。",
+        "审计日志（Audit Log）：记录触发、处置和例外，支撑追责与复盘。",
+        "风险评估（Risk Assessment）：决定哪些场景必须加严护栏。",
+        "模型卡（Model Card）：披露模型能力、限制、风险和适用边界。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "How Amazon Bedrock Guardrails works",
+      "source": "Amazon Web Services, Amazon Bedrock User Guide",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html"
+    },
+    {
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "source": "美国国家标准与技术研究院（NIST）, NIST AI 600-1, 2024-07-26",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+    },
+    {
+      "title": "ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system",
+      "source": "International Organization for Standardization, 2023",
+      "url": "https://www.iso.org/standard/81230.html"
+    },
+    {
+      "title": "ISO/IEC 23894:2023 Information technology — Artificial intelligence — Guidance on risk management",
+      "source": "International Organization for Standardization, 2023",
+      "url": "https://www.iso.org/standard/77304.html"
+    },
+    {
+      "title": "国家网信办等七部门联合公布《生成式人工智能服务管理暂行办法》",
+      "source": "中央网络安全和信息化委员会办公室, 2023-07-13",
+      "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+    },
+    {
+      "title": "关于印发《人工智能生成合成内容标识办法》的通知",
+      "source": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局, 2025-03-14",
+      "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"
+    },
+    {
+      "title": "GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》",
+      "source": "国家市场监督管理总局、国家标准化管理委员会, 发布 2025-02-28, 实施 2025-09-01",
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=F32EA2A561F1886CD8D606513512D547"
+    },
+    {
+      "title": "General-purpose AI obligations under the AI Act",
+      "source": "European Commission, AI Act Fact Page",
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act"
+    },
+    {
+      "title": "国家互联网信息办公室发布2025年生成式人工智能服务已备案信息的公告",
+      "source": "国家互联网信息办公室, 2026-01-09",
+      "url": "https://www.cac.gov.cn/2026-01/09/c_1737970685899683.htm"
+    }
+  ]
+}

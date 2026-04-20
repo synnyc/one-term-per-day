@@ -1,0 +1,117 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 04, 2026",
+    "title": "可执行数字孪生\nExecutable Digital Twin",
+    "definition": "可执行数字孪生是从数字孪生中为特定用途提取出的、可独立运行并可接入实际运行环境的数字表示，用于对真实系统进行实时预测、分析、优化与决策支持。",
+    "definition_source": "—— 综合 Siemens xDT 与 Van der Auweraer & Hartmann (2022) 的定义表述",
+    "summary": "可执行数字孪生 = 实时映射 + 仿真判断 + 闭环执行",
+    "cover_notes": [
+      "**一种可实时运行的行为模型，可连接物理系统的实时 IoT 数据流**, Siemens",
+      "**从数字孪生中提取、面向特定行为与特定运行场景的自包含可执行表示**, Van der Auweraer & Hartmann, 2022"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是可执行数字孪生（xDT）？",
+      "body": "传统数字孪生主要用于观察、分析和预测，重点是让人看懂真实系统正在发生什么。可执行数字孪生更进一步，它不仅保留对物理对象、流程或系统的实时映射，还可以把模型中的判断结果直接转成可执行动作，例如参数调整、任务下发、流程切换或设备控制。产业界的 Siemens 将 xDT 描述为一种可实时运行的行为模型，可连接物理系统的实时 IoT 数据流，并把仿真能力带入运行环境；学术界的 Van der Auweraer 与 Hartmann 在 2022 年则将其定义为：从数字孪生中提取出的、用于描述特定行为和特定场景的专门封装，是一种独立、自包含、可执行的数字表示。如果与更上位的“数字孪生”概念结合来看，Digital Twin Consortium 强调数字孪生是与现实对象和流程按一定频率与精度同步的虚拟表示，NIST 也强调其是面向真实系统的高精度计算模型。可执行数字孪生可以理解为：在这些数字孪生能力之上，进一步进入运行、预测、优化与控制支持的形态。",
+      "highlight": "它不是只会展示的模型，而是能够驱动实际动作、进入运行链路的数字孪生。",
+      "list_title": "哪些信息有助于理解这个概念",
+      "items": [
+        "Siemens 侧重“可实时运行、连接现场、输出可操作结果”",
+        "Van der Auweraer 与 Hartmann 侧重“特定目的、独立封装、自包含、可执行”",
+        "Digital Twin Consortium 与 NIST 提供了“数字孪生”这一上位概念的基础定义",
+        "xDT 可以看作数字孪生从“能表示”进一步走向“能运行、能决策、能支持控制”"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "它和普通数字孪生的关键区别",
+      "variant": "headline_list",
+      "items": [
+        "不止可视化：普通数字孪生常停留在监测、展示和分析层。可执行数字孪生会把模型输出接入控制系统或业务系统，直接影响真实运行。",
+        "不止预测：预测只能告诉你接下来可能发生什么。可执行数字孪生还要决定“接下来做什么”，并把动作落到执行端。",
+        "强调闭环：它必须包含感知、建模、决策、执行和反馈。没有反馈回路，就很难称为真正可执行。",
+        "对可信度要求更高：一旦模型结果会触发真实动作，数据质量、规则边界、仿真精度和安全机制都必须更严格。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "“可执行”不是简单加一个自动按钮，而是把数字模型纳入实际运行链路。"
+    },
+    {
+      "type": "workflow",
+      "title": "xDT 通常怎么运作",
+      "subtitle": "核心是把数字空间中的判断，稳定地转化为现实系统中的动作。",
+      "cards": [
+        {
+          "title": "1 实时感知",
+          "body": "从传感器、设备、业务系统或日志中持续采集状态数据，先更新孪生体。"
+        },
+        {
+          "title": "2 状态映射",
+          "body": "把结构、参数、关系和上下文同步到数字模型中，形成可计算状态。"
+        },
+        {
+          "title": "3 分析决策",
+          "body": "通过规则、仿真、优化或 AI 判断可行方案，并评估效果与风险。"
+        },
+        {
+          "title": "4 执行动作",
+          "body": "把选定方案发送到控制系统、调度系统或业务系统，触发真实操作。"
+        },
+        {
+          "title": "5 反馈校正",
+          "body": "读取执行后的新状态，验证结果，再继续修正模型和策略。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF", "#D92D20"]
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关专业术语",
+      "items": [
+        "数字孪生（Digital Twin）：对真实对象、系统或流程进行持续映射和建模的数字化表示。",
+        "闭环控制（Closed-Loop Control）：系统根据反馈持续修正动作的控制方式。",
+        "实时数据（Real-Time Data）：随时间持续更新、可用于反映当前状态的数据。",
+        "仿真（Simulation）：在模型中推演系统行为、结果和约束的过程。",
+        "优化（Optimization）：在多个可行方案中寻找更优解的计算过程。",
+        "控制指令（Control Command）：发送到设备或系统端、用于触发动作的执行命令。",
+        "边缘计算（Edge Computing）：在靠近现场设备的位置完成部分数据处理与响应。",
+        "SCADA：用于监控和控制工业现场设备的系统架构。",
+        "MES：面向生产执行过程的制造执行系统。",
+        "预测性维护（Predictive Maintenance）：根据状态预测故障并提前安排维护的方式。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Executable digital twin (xDT)",
+      "source": "Siemens",
+      "url": "https://www.siemens.com/en-us/products/simcenter/integration-solutions/executable-digital-twin/"
+    },
+    {
+      "title": "Fact Sheet: Simcenter Executable Digital Twin",
+      "source": "Siemens Software",
+      "url": "https://resources.sw.siemens.com/en-US/fact-sheet-simcenter-executable-digital-twin/"
+    },
+    {
+      "title": "The Executable Digital Twin: merging the digital and the physics worlds",
+      "source": "H. Van der Auweraer, D. Hartmann, arXiv, 2022",
+      "url": "https://doi.org/10.48550/arXiv.2210.17402"
+    },
+    {
+      "title": "Digital twins - a golden age for industrial mathematics",
+      "source": "Journal of Mathematics in Industry, Springer, 2025",
+      "url": "https://link.springer.com/article/10.1186/s13362-025-00170-3"
+    },
+    {
+      "title": "Digital Twin Consortium Defines Digital Twin",
+      "source": "Digital Twin Consortium, 2020-12-03",
+      "url": "https://www.digitaltwinconsortium.org/2020/12/digital-twin-consortium-defines-digital-twin/"
+    },
+    {
+      "title": "Digital twins",
+      "source": "NIST",
+      "url": "https://www.nist.gov/digital-twins"
+    }
+  ]
+}

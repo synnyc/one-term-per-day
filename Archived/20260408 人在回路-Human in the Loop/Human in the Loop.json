@@ -1,0 +1,172 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 08, 2026",
+    "title": "人在回路\nHuman in the Loop",
+    "definition": "把人的审核、判断或干预嵌入 AI 或自动化流程，使关键输出不完全由系统独立决定的设计方式。",
+    "definition_source": "定义来源：European Commission / NIST《EU-U.S. Terminology and Taxonomy for Artificial Intelligence》；《欧盟人工智能法》Article 14",
+    "summary": "人在回路 = 自动化执行 + 人类判断 + 可干预控制",
+    "cover_notes": [
+      "常缩写为 **HITL**，也常写作 **人在环**。",
+      "重点不在“人有没有出现”，而在 **关键节点是否保留有效判断权**。",
+      "常见场景：**内容审核、风控复核、医疗辅助诊断、自动驾驶接管**。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "什么是人在回路？",
+      "body": "人在回路是一种**决策权分配方式**：机器负责高频、重复、可规模化的处理，人负责高风险、低置信度、例外情形和责任兜底。它通常指把**人的判断、审核或干预**嵌入系统运行流程，在关键节点由人来确认、修正、驳回或接管机器输出。",
+      "highlight": "本质上，人在回路就是把**最终判断权、例外处置权或纠错权**留在人手里，而不是让系统闭环自决。"
+    },
+    {
+      "type": "workflow",
+      "title": "人在回路通常怎么运作",
+      "subtitle": "常见于高风险或高不确定性任务；流程不一定全人工，而是把人工放在最关键的位置。",
+      "cards": [
+        {
+          "title": "1 系统先处理",
+          "body": "模型先完成识别、分类、打分或生成，给出候选结果。"
+        },
+        {
+          "title": "2 规则触发人工",
+          "body": "当结果涉及敏感内容、低置信度或高风险阈值时，自动转人工。"
+        },
+        {
+          "title": "3 人工复核决断",
+          "body": "审核人结合上下文、制度和责任要求，确认、修改或驳回结果。"
+        },
+        {
+          "title": "4 反馈回流系统",
+          "body": "人工处理结果沉淀为日志、标注或规则，用于后续优化模型与流程。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF"]
+    },
+    {
+      "type": "phase_table",
+      "title": "概念辨析",
+      "columns": ["模式", "人的位置", "关键差异"],
+      "rows": [
+        [
+          "**人在回路** HITL",
+          "人在关键决策点直接参与",
+          "系统先给建议或候选结果，人工确认、修改或驳回后再执行。"
+        ],
+        [
+          "**人在环上** HOTL",
+          "人主要监控系统运行",
+          "系统可连续自动运行，但人保留暂停、接管或干预权限。"
+        ],
+        [
+          "**人在环外** HOOTL",
+          "人不在即时决策链内",
+          "系统自主度更高，速度更快，但对问责、解释和误判控制要求也更高。"
+        ]
+      ],
+      "column_widths": [0.23, 0.24, 0.53]
+    },
+    {
+      "type": "bullet_list",
+      "title": "常见应用场景",
+      "items": [
+        "内容审核：模型先识别涉黄、涉暴、仇恨或违规内容，再由人工复核边界样本和申诉案例。",
+        "金融风控：系统先完成反欺诈评分或授信评估，人工处理高风险交易、异常账户和拒贷复议。",
+        "医疗辅助诊断：模型先给出影像筛查或分诊建议，医生对可疑病例、关键结论和最终诊断负责。",
+        "自动驾驶与智能座舱：系统承担常规感知与控制，驾驶员或安全员在复杂路况、异常工况下接管。",
+        "招聘筛选：算法先做简历匹配和排序，招聘人员复核关键岗位、边界候选人和公平性风险。",
+        "客服与工单处理：机器人先回答标准问题，遇到投诉、争议、退款和情绪升级时转人工。",
+        "工业安全监测：系统先识别设备异常、风险告警和违规操作，值班人员确认是否停机或升级处置。",
+        "数据标注与主动学习：模型先做预标注或样本筛选，人工重点修正低置信度、高价值和长尾样本。",
+        "法律与合规审查：系统先抽取条款、识别风险点，法务人员负责关键解释、例外判断和正式结论。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "政策与规范",
+      "note_text": "“人在回路”并不是所有法规里的固定术语，但在治理实践中常以 **human oversight、人工干预、人工复核、可追责控制** 等要求出现。",
+      "items": [
+        "**《欧盟人工智能法》Article 14** 要求高风险 AI 系统能被自然人有效监督，且监督措施要与风险、自治程度和使用场景相匹配。",
+        "**《互联网信息服务算法推荐管理规定》** 明确提出建立完善**人工干预**和用户自主选择机制，体现出平台治理中的人在回路思路。",
+        "**《生成式人工智能服务管理暂行办法》** 强调透明度、准确性和可靠性；在公共服务或高影响应用中，人工复核通常是合规设计的一部分。",
+        "**《互联网信息服务深度合成管理规定》** 要求深度合成服务提供者建立健全管理制度、技术保障和内容标识机制。对高风险生成、仿冒与误导场景，平台侧通常需要配置人工审核和处置环节。",
+        "**《人工智能生成合成内容标识办法》** 进一步把显式标识、隐式标识和传播链条责任制度化。它虽然不直接定义“人在回路”，但强化了平台审核、内容辨识和责任留痕要求。",
+        "配套强制性国家标准 **GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》** 已于 **2025年9月1日** 实施，把生成合成内容的标识要求进一步细化为可执行的技术规范。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "近期动态",
+      "items": [
+        "**2025年3月15日**，中国四部门发布 **《人工智能生成合成内容标识办法》**，并于 **2025年9月1日** 起施行。它把生成内容标识、平台审核和可追溯要求进一步制度化，让“机器生成 + 人类辨识/复核”更可执行。",
+        "**2025年11月19日**，欧盟委员会在 **Digital Omnibus on AI Regulation** 提案中提出，视协调标准和指南进度调整高风险 AI 规则适用时间。这直接影响需要落实 **human oversight** 的高风险系统合规排期。",
+        "**2026年3月20日**，欧盟委员会更新 **Understanding the standardisation of the AI Act** 页面，明确把 **human oversight** 列为高风险 AI 协调标准的重点领域之一，也说明配套标准仍在推进。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "人工监督（Human Oversight）：更偏治理与职责配置，是人在回路的制度化表达。",
+        "人机协同（Human-AI Collaboration）：更宽的上位概念，人在回路是其中一种控制与分工方式。",
+        "人在环上（Human-on-the-Loop, HOTL）：人主要监控系统运行，可在必要时暂停或接管。",
+        "人在环外（Human-out-of-the-Loop, HOOTL）：系统自主度更高，人不在即时决策链内。",
+        "自动化偏误（Automation Bias）：人过度依赖系统建议，是 HITL 设计必须重点防范的风险。",
+        "置信度阈值（Confidence Threshold）：常用来决定哪些结果自动通过，哪些结果转人工复核。",
+        "异常升级（Exception Escalation）：把低置信度或高风险样本送入人工处理的流程机制。",
+        "主动学习（Active Learning）：优先把最有价值、最不确定的数据交给人工标注与反馈。",
+        "基于人类反馈的强化学习（Reinforcement Learning from Human Feedback, RLHF）：通过人工偏好反馈优化模型，是训练阶段常见的人在回路方法。",
+        "可解释性（Explainability）：帮助人工理解系统为何给出某个结果，避免盲目采纳。",
+        "审计日志（Audit Log）：记录谁在何时如何干预系统，是追责、复盘和合规的重要基础。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "EU-U.S. Terminology and Taxonomy for Artificial Intelligence - Second Edition",
+      "source": "European Commission / NIST, TTC Working Group 1",
+      "url": "https://www.nist.gov/system/files/documents/2025/01/24/TTC6_Technical_Report__WG1_Second_Edition_AI_Taxonomy_and_Terminology__final_Tx8hLyobgFEyCE7LKXxI75shERI_104120.pdf"
+    },
+    {
+      "title": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+      "source": "EUR-Lex, OJ L 2024/1689, 2024-07-12",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=OJ:L_202401689"
+    },
+    {
+      "title": "Understanding the standardisation of the AI Act",
+      "source": "European Commission, updated 2026-03-20",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation"
+    },
+    {
+      "title": "Digital Omnibus on AI Regulation: Proposal to postpone some application dates of the AI Act",
+      "source": "European Commission, 2025-11-19",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal-postpone-some-application-dates-ai-act"
+    },
+    {
+      "title": "互联网信息服务算法推荐管理规定",
+      "source": "国家互联网信息办公室等四部门令第9号，2021-12-31",
+      "url": "https://www.gov.cn/zhengce/2022-01/04/content_5666429.htm"
+    },
+    {
+      "title": "互联网信息服务深度合成管理规定",
+      "source": "国家互联网信息办公室、工业和信息化部、公安部令第12号，2022-11-25",
+      "url": "https://www.miit.gov.cn/zcfg/xxtxl/art/2023/art_2f2790829e49443ba20a8a2f6d5b45dc.html"
+    },
+    {
+      "title": "生成式人工智能服务管理暂行办法",
+      "source": "国家网信办等七部门令第15号，2023-07-10",
+      "url": "https://www.gov.cn/zhengce/zhengceku/2023-07/13/content_6891752.htm"
+    },
+    {
+      "title": "关于印发《人工智能生成合成内容标识办法》的通知",
+      "source": "中央网络安全和信息化委员会办公室，国信办通字〔2025〕2号，2025-03-14",
+      "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"
+    },
+    {
+      "title": "国家标准 GB 45438-2025《网络安全技术 人工智能生成合成内容标识方法》",
+      "source": "国家市场监督管理总局、国家标准化管理委员会，2025-02-28 发布，2025-09-01 实施",
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=F32EA2A561F1886CD8D606513512D547"
+    }
+  ]
+}
+
+

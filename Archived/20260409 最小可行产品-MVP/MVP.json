@@ -1,0 +1,146 @@
+﻿{
+  "cover": {
+    "tag": "每日一词 Apr. 09, 2026",
+    "title": "最小可行产品\nMVP",
+    "definition": "以最少可用功能验证核心假设和真实用户需求的首个可运行产品版本。",
+    "definition_source": "定义来源：Eric Ries《Minimum Viable Product: a guide》，2009-08-03",
+    "summary": "MVP = 最小功能集 + 真实用户验证 + 快速迭代",
+    "cover_notes": [
+      "重点不是“做得粗糙”，而是 **只先做验证价值所必需的部分**。",
+      "必须能被目标用户真实使用并产出反馈，**不等于概念演示**。",
+      "常与 **PoC、Prototype、Beta** 混淆，但目的并不相同。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "text_block",
+      "title": "MVP的起源与含义",
+      "paragraphs": [
+        "MVP 即 **Minimum Viable Product**，通常译为**最小可行产品**。这一说法主要来自 **精益创业（Lean Startup）** 方法。Eric Ries 在 2009 年的《Minimum Viable Product: a guide》中强调，它是团队用来启动**validated learning** 的版本，也就是把最小可运行的产品先交给真实用户，再用反馈修正判断。",
+        "它的含义可以概括为：围绕一个明确的用户问题，只做验证**核心价值主张**和**关键业务假设**所必需的最小功能集，并让目标用户在真实场景中完成一次完整使用。MVP 关注的不是功能多少，而是能否用尽可能小的投入确认需求、使用行为、留存或付费意愿是否成立。",
+        "它本身不是国家标准或 ISO 的正式术语，但与软件工程和数字服务治理中的若干原则高度一致。例如 **ISO/IEC/IEEE 12207:2017** 强调软件生命周期过程的定义、控制与改进；**GovS 005: Digital** 和 **GOV.UK Service Standard** 则强调从用户需求出发、尽早测试假设、持续迭代改进。因而，MVP 更像一种**交付与学习策略**，而不是单纯的版本命名。"
+      ],
+      "note_text": "MVP 的核心不是“先少做一点”，而是 **先验证最关键的价值是否成立**。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "MVP 的核心特征",
+      "items": [
+        "围绕**核心问题**展开：它只解决最关键、最值得验证的那一个用户问题，不追求一开始就覆盖完整场景。",
+        "具备**真实可用性**：用户可以在真实环境中完成一条核心路径，产品能够产出可观察的数据和反馈。",
+        "服务于**假设验证**：上线的目的，是判断价值主张、使用行为或商业模式是否成立，并据此决定下一步投入。"
+      ],
+      "note_text": "如果没有明确假设、目标用户和判定指标，MVP 就很难发挥验证作用。"
+    },
+    {
+      "type": "phase_table",
+      "title": "概念辨析",
+      "columns": ["概念", "主要目的", "是否面向真实用户"],
+      "rows": [
+        ["**PoC**", "验证技术能不能做出来，重点是可实现性。", "通常否"],
+        [
+          "**Prototype**",
+          "验证方案、流程或交互感受，重点是设计与理解。",
+          "不一定"
+        ],
+        [
+          "**MVP**",
+          "验证核心价值和需求是否成立，重点是真实反馈。",
+          "是，范围受控"
+        ],
+        [
+          "**Beta**",
+          "在较完整产品上扩大试用，重点是稳定性与规模化准备。",
+          "通常是"
+        ]
+      ],
+      "column_widths": [0.2, 0.48, 0.32]
+    },
+    {
+      "type": "workflow",
+      "title": "MVP 通常怎么推进",
+      "subtitle": "它不是先拍脑袋做一个小版本，而是围绕“假设验证”组织交付顺序。",
+      "cards": [
+        {
+          "title": "1 明确假设",
+          "body": "先写清要验证哪类用户、哪种痛点和哪项关键指标。"
+        },
+        {
+          "title": "2 圈定最小范围",
+          "body": "只保留完成核心闭环所必需的功能，砍掉装饰性和扩展性需求。"
+        },
+        {
+          "title": "3 交给真实用户",
+          "body": "让目标用户在真实场景中使用，收集数据、行为和访谈反馈。"
+        },
+        {
+          "title": "4 基于结果迭代",
+          "body": "判断继续放大、局部调整、重新定位，还是停止投入。"
+        }
+      ],
+      "card_colors": ["#0000FF", "#D92D20", "#007000", "#0000FF"]
+    },
+    {
+      "type": "bullet_list",
+      "title": "近期官方动态",
+      "items": [
+        "**2026年3月10日**，英国 **Department for Work and Pensions** 在《LA Welfare Direct 1/2026》中披露 Identifying Local Vulnerability 项目正朝 **MVP** 推进。这里的 MVP 被用作正式项目的阶段性里程碑，而不是口语化说法。",
+        "**2024年9月27日**，英国 **Department of Health and Social Care** 更新《Adult social care charging reform: minimum viable product (MVP) software requirements specification》，明确写出 MVP 必须具备的最小功能和暂不纳入范围的内容，说明 MVP 的关键是 **边界清晰、目标明确**。",
+        "**2023年11月23日**，英国 **Government Digital Service** 等部门更新 **NUAR minimum viable product** 页面，说明 MVP 已向更大范围开放并进入持续改进阶段，体现出 MVP 常被用于“先交付核心能力，再逐步增强”的公共数字服务路径。"
+      ]
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "精益创业（Lean Startup）：MVP 最经典的方法论来源，强调用最小投入换取最快学习。",
+        "验证式学习（Validated Learning）：MVP 的核心目标，不是交付功能本身，而是验证假设是否成立。",
+        "用户需求（User Needs）：MVP 必须围绕真实需求设计，不能只围绕团队想做什么。",
+        "假设验证（Hypothesis Validation）：MVP 本质上是在验证问题、方案、用户行为或商业模式假设。",
+        "概念验证（Proof of Concept, PoC）：更偏技术可行性验证，常发生在 MVP 之前。",
+        "原型（Prototype）：更偏交互或方案表达，未必能在真实场景中运行。",
+        "阿尔法版本（Alpha）：常用于较小范围内试做和内部验证，可能先于或重叠于 MVP。",
+        "测试版（Beta）：通常意味着产品更完整，开始扩大试用和修复稳定性问题。",
+        "产品市场匹配（Product-Market Fit, PMF）：MVP 常被用来寻找 PMF 的早期信号。",
+        "敏捷开发（Agile Development）：强调小步快跑、持续迭代，与 MVP 的交付节奏高度相容。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Minimum Viable Product: a guide",
+      "source": "Eric Ries, 2009-08-03",
+      "url": "https://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html"
+    },
+    {
+      "title": "ISO/IEC/IEEE 12207:2017 Systems and software engineering — Software life cycle processes",
+      "source": "ISO/IEC/IEEE 12207:2017",
+      "url": "https://www.iso.org/standard/63712.html"
+    },
+    {
+      "title": "1. Understand users and their needs",
+      "source": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs"
+    },
+    {
+      "title": "Government Functional Standard - GovS 005: Digital (HTML)",
+      "source": "Cabinet Office / GOV.UK, updated 2024-07-15",
+      "url": "https://www.gov.uk/government/publications/government-functional-standard-govs-005-digital/government-functional-standard-govs-005-digital-html"
+    },
+    {
+      "title": "Adult social care charging reform: minimum viable product (MVP) software requirements specification",
+      "source": "Department of Health and Social Care, updated 2024-09-27",
+      "url": "https://www.gov.uk/government/publications/adult-social-care-charging-reform-care-account-functionality-technical-specification/adult-social-care-charging-reform-minimum-viable-product-mvp-software-requirements-specification"
+    },
+    {
+      "title": "National Underground Asset Register minimum viable product",
+      "source": "Government Digital Service / Geospatial Commission / Department for Science, Innovation and Technology, updated 2023-11-23",
+      "url": "https://www.gov.uk/government/publications/nuar-minimum-viable-product-mvp/nuar-minimum-viable-product-mvp"
+    },
+    {
+      "title": "LA Welfare Direct 1/2026",
+      "source": "Department for Work and Pensions, updated 2026-03-10",
+      "url": "https://www.gov.uk/government/publications/la-welfare-direct-bulletins-2026/la-welfare-direct-12026"
+    }
+  ]
+}

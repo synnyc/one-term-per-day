@@ -1,0 +1,230 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 18, 2026",
+    "title": "回退策略\nFallback Strategy",
+    "definition": "当原定处理路径无法继续、结果不再可信或风险升高时，系统切换到替代处理路径的预设机制。",
+    "definition_source": "定义来源：Microsoft Application Resiliency Patterns；结合 Anthropic Engineering 与 OpenAI official docs 归纳",
+    "summary": "回退策略 = 触发条件 + 备选路径 + 安全收束",
+    "cover_notes": [
+      "它不等于单纯重试。重试仍走原路径，回退会主动改走更保守路径。",
+      "常见回退形式包括：降级输出、切备用工具或模型、转人工、暂停执行。",
+      "好的回退不是“遮住失败”，而是让失败可控、可解释、可恢复。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "核心定义",
+      "body": "**回退策略**（Fallback Strategy）是指：当系统原定的处理路径因为失败、信息不足、校验不通过、风险超限或外部依赖异常而不适合继续时，系统按照预先设定的规则，切换到另一条更稳妥的处理路径。这个替代路径不一定继续完成原任务，也可能只是把风险降下来，例如改为保守输出、切换备用模型或工具、暂停高风险操作、转人工复核，或者直接安全停止。放在 **Harness Engineering** 里，它处理的不是“模型平时怎么做”，而是 **模型或工具一旦做不下去时，系统如何有秩序地收束，而不是失控地硬撑下去。**",
+      "highlight": "**它的核心不是“继续完成”，而是“在异常时用更低风险的方式处理后续动作”。**"
+    },
+    {
+      "type": "bullet_list",
+      "title": "典型应用场景",
+      "variant": "headline_list",
+      "items": [
+        "AI 客服与邮件回复：模型原本要自动生成并外发回复，但检索不到订单、合同或客户历史时，系统不能瞎编。常见回退是先给保守答复、提示人工跟进，或只生成草稿不直接发送。",
+        "代码智能体与自动执行：代理本来要改代码、跑命令或提交结果，但测试失败、权限不足、依赖缺失时，继续执行可能把现场搞乱。此时适合回退到只读分析、生成建议、暂停提交，或请求人工确认。",
+        "企业工作流与审批自动化：系统负责报销、采购、发票、合同流转等任务时，只要关键字段缺失、规则冲突或金额超阈值，就不能默认放行。常见回退是转人工审批、补充材料，或退回上一节点。",
+        "RAG 问答与知识助手：主路径依赖检索和引用，但如果检索失败、来源矛盾或证据不足，系统就不应给出肯定答案。更稳妥的回退是缩小回答范围、明确说明依据不足，或改成澄清式追问。"
+      ],
+      "note_label": "一句话看懂：",
+      "note_text": "凡是 **自动化一旦出错会带来真实后果** 的场景，都需要设计回退策略。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "什么时候需要回退",
+      "variant": "headline_list",
+      "items": [
+        "主路径已经失效：外部 API 超时、检索失败、权限不足、上下文缺失或工具连续报错时，继续沿原路径推进往往只会放大错误。此时回退应把系统导向可用的替代方案，而不是盲目重试到底。",
+        "结果不再可信：关键字段缺失、校验器未通过、多个来源互相矛盾、模型自我判断不稳定时，最安全的做法通常不是强行给结论。更合理的回退是缩小回答范围、补问必要信息，或改为人工复核。",
+        "风险阈值被触发：涉及支付、删除、发信、发布、代码提交、医疗或合规敏感动作时，哪怕主流程还能跑，也可能必须先退回审批、模拟执行或只读模式。这里的重点是 **风险优先**，不是自动化优先。",
+        "成本或时延超出预算：长任务推理轮次过多、token 成本过高、排队时延拉长时，系统也需要回退。典型做法是切到更轻量模型、转为模板化响应，或把任务延后到异步队列。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "触发条件最好写成清晰规则，并配合日志、指标和评测验证，不要完全依赖模型临场判断。"
+    },
+    {
+      "type": "workflow",
+      "title": "回退策略通常怎么设计",
+      "subtitle": "重点不是“准备一个备份”，而是把触发、切换和收束都设计清楚。",
+      "cards": [
+        {
+          "title": "1 定义主路径",
+          "body": "先说清楚系统正常要怎么完成任务。"
+        },
+        {
+          "title": "2 设定触发器",
+          "body": "列出失败、风险、成本和质量阈值。"
+        },
+        {
+          "title": "3 指定备选动作",
+          "body": "为不同故障准备不同回退路径。"
+        },
+        {
+          "title": "4 保留状态与原因",
+          "body": "记录已完成内容、失败点和下一步去向。"
+        },
+        {
+          "title": "5 验证与演练",
+          "body": "通过评测、故障注入和人工复盘确认回退真的可用。"
+        }
+      ],
+      "card_colors": ["#1D4ED8", "#D92D20", "#007000", "#7A5AF8", "#1D4ED8"]
+    },
+    {
+      "type": "phase_table",
+      "title": "它和相近概念怎么区分",
+      "columns": ["概念", "关注点", "典型动作"],
+      "rows": [
+        [
+          "**回退策略** Fallback Strategy",
+          "主路径走不通时，换到更稳妥路径",
+          "切备用模型、改用缓存、缩小任务范围、转人工、暂停执行。它回答的是 **失败后怎么收束**。"
+        ],
+        [
+          "**重试** Retry",
+          "同一路径是否值得再试一次",
+          "等待后重发请求，常用于瞬时故障。它仍假设原路径大体可行。"
+        ],
+        [
+          "**回滚** Rollback",
+          "已发生写入后，如何把状态退回安全版本",
+          "撤销数据库变更、恢复旧配置、回退发布版本。它处理的是 **已经写坏了怎么办**。"
+        ],
+        [
+          "**故障转移** Failover",
+          "主实例不可用时，如何切到冗余实例",
+          "切区域、切节点、切副本或切备用服务。它更偏基础设施与高可用架构。"
+        ]
+      ],
+      "column_widths": [0.22, 0.23, 0.55]
+    },
+    {
+      "type": "case_compare",
+      "title": "同一问题下，不同回退路径怎么选",
+      "scenario": {
+        "question": "智能体准备自动生成并发送客户回复，但检索失败且关键信息不完整，应该怎么收束？",
+        "setup": "这是 **Harness Engineering** 中很典型的控制问题。失败并不只有一种，所以回退也不该只有一种。真正要比较的，是在不同风险级别下，系统该保住什么、放弃什么、交给谁。",
+        "materials_title": "这次主要看什么",
+        "materials": [
+          "是否还允许系统 **继续自动执行**",
+          "是否需要 **保留响应速度**",
+          "是否涉及 **高风险外发或错误承诺**"
+        ],
+        "focus": "关键不是“哪条回退看上去更聪明”，而是 **哪条路径最能把错误限制在可接受范围内**。"
+      },
+      "methods_title": "三种常见回退路径",
+      "methods": [
+        {
+          "name": "保守降级",
+          "english": "Graceful Degradation",
+          "definition": "不再尝试完整解决问题，只输出低风险、范围受控的结果。",
+          "result": "系统可以先回复“已收到请求，正在补充核验”，避免凭空生成细节或错误承诺。",
+          "strength": "最大优点是 **还能服务用户，但显著降低误答风险**。",
+          "best_for": "适合对时效有要求、但允许先给保守答复的客服和内容生成场景。"
+        },
+        {
+          "name": "切备用能力",
+          "english": "Secondary Path",
+          "definition": "从主工具链切到备用模型、缓存数据、替代检索源或更简单流程。",
+          "result": "自动化可以继续，但答案范围、精度或个性化程度通常会下降。",
+          "strength": "最大优点是 **保住自动化连续性**，尤其适合临时性依赖故障。",
+          "best_for": "适合风险可控、只是某个外部依赖临时不可用的任务。"
+        },
+        {
+          "name": "人工接管",
+          "english": "Human Handoff",
+          "definition": "停止自动外发，把已收集上下文、失败原因和建议动作交给人工处理。",
+          "result": "系统速度会变慢，但高风险错误更容易被拦下，也更符合审批与合规要求。",
+          "strength": "最大优点是 **把关键决策重新交回可问责的人**。",
+          "best_for": "适合金融、医疗、法务、代码提交或客户承诺等高风险场景。"
+        }
+      ],
+      "field_order": ["definition", "result", "strength", "best_for"],
+      "method_colors": ["#1D4ED8", "#007000", "#D92D20"],
+      "note_label": "补充说明：",
+      "note_text": "很多成熟系统不会只选一种回退，而是形成分级链路：先重试，再降级，再转人工，最后必要时安全停止。"
+    },
+    {
+      "type": "text_block",
+      "title": "在 Harness Engineering 中的位置",
+      "paragraphs": [
+        "在 **Harness Engineering** 里，回退策略和上下文管理、工具权限、护栏机制、评测与可观测性属于同一层面的控制问题。它决定的不是“模型会不会答”，而是“当模型、工具或流程不可靠时，系统是否还能保持边界感”。",
+        "真正可用的回退策略，通常不是写一句“失败时请谨慎处理”就算完成。它要落实到具体结构里，例如：哪些信号触发回退、回退后允许哪些动作、哪些状态必须保留、由谁接手、如何恢复主流程、如何在日志与评测中被看见。",
+        "因此，回退策略既是稳定性设计，也是治理设计。它帮助团队把失败从“临场救火”变成 **可预设、可验证、可审计** 的系统行为。"
+      ],
+      "note_label": "容易忽略的一点：",
+      "note_text": "如果回退后没有保留上下文、失败原因和下一步建议，人工接手时仍会重新摸索，系统只是把混乱向后传。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "标准、规范与近期动态",
+      "items": [
+        "Microsoft 的 **Application Resiliency Patterns** 把 fallback 定义为“故障发生时的结构化行为”。放到智能体系统里，它对应的是：不要把失败交给临场 improvisation，而要在设计时先准备好替代路径。",
+        "OpenAI 在 **A practical guide to building agents** 中把“失败时停止执行并把控制权交还用户”列为 agent 的核心能力之一；其 **Safety best practices** 又明确建议高风险场景和代码生成场景引入 **human review**。这说明“转人工”不是附加选项，而是标准回退路径之一。",
+        "Anthropic 在 **2025-11-26** 与 **2026-03-24** 的工程文章里，持续强调长任务需要结构化工件、上下文交接、验证者角色和清晰收尾。NIST 的 AI RMF 体系与 GenAI Profile 则要求组织把风险管理嵌入设计、部署和使用全过程。"
+      ],
+      "note_label": "近期动态：",
+      "note_text": "NIST AI RMF Playbook 页面于 **2026-03-27** 更新；NIST 又在 **2026-04-07** 发布关键基础设施可信 AI Profile 概念说明。趋势很明确：回退与升级路径正越来越被视为治理控制点，而不只是工程技巧。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "护栏机制（Guardrails）：限制模型越界输出和危险动作，常与回退策略联动触发。",
+        "人在回路（Human in the Loop）：高风险任务最常见的终极回退路径之一。",
+        "优雅降级（Graceful Degradation）：在功能缩水的前提下维持基本可用，是典型回退方式。",
+        "重试策略（Retry Policy）：处理瞬时故障的第一层手段，但不等于真正回退。",
+        "回滚（Rollback）：当错误写入已经发生时，把系统状态退回安全版本。",
+        "故障转移（Failover）：切换到冗余实例或区域，偏基础设施层高可用。",
+        "断路器（Circuit Breaker）：检测持续失败后临时熔断，防止系统在坏路径上反复消耗。",
+        "可观测性（Observability）：没有日志、指标和轨迹，就无法知道回退何时发生、是否有效。",
+        "Agent Evals：用可复现评测验证回退触发是否合理、回退结果是否更安全。",
+        "Handoff：把任务、状态和上下文交给另一个代理或人工，是回退链路的重要实现形式。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Application resiliency patterns - .NET",
+      "source": "Microsoft Learn, updated 2023-02-16",
+      "url": "https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/application-resiliency-patterns"
+    },
+    {
+      "title": "Effective harnesses for long-running agents",
+      "source": "Anthropic Engineering, 2025-11-26",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    },
+    {
+      "title": "Harness design for long-running application development",
+      "source": "Anthropic Engineering, 2026-03-24",
+      "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+    },
+    {
+      "title": "A practical guide to building agents",
+      "source": "OpenAI official guide",
+      "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+    },
+    {
+      "title": "Safety best practices",
+      "source": "OpenAI API official docs",
+      "url": "https://platform.openai.com/docs/guides/safety-best-practices"
+    },
+    {
+      "title": "AI Risk Management Framework",
+      "source": "NIST, page updated 2026-04-07",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "source": "NIST AI 600-1, released 2024-07-26",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "title": "ISO/IEC 42005:2025 Information technology — Artificial intelligence (AI) — AI system impact assessment",
+      "source": "International Organization for Standardization, published 2025-05",
+      "url": "https://www.iso.org/standard/44545.html"
+    }
+  ]
+}

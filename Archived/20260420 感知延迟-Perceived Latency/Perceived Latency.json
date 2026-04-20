@@ -1,0 +1,191 @@
+{
+  "cover": {
+    "tag": "每日一词 Apr. 19, 2026",
+    "title": "感知延迟\nPerceived Latency",
+    "definition": "用户主观感受到的等待时长与响应阻滞，不等于系统真实耗时。",
+    "definition_source": "定义来源：综合 W3C Event Timing API、Google web.dev、OpenAI 与 Anthropic 官方文档归纳",
+    "summary": "感知延迟 = 实际等待 + 可见反馈质量",
+    "cover_notes": [
+      "它关注“用户感觉慢不慢”，不只看后端毫秒数。",
+      "同样的 3 秒等待，流式输出通常比静默等待更易接受。",
+      "在 **Harness Engineering** 里，它决定用户是否愿意继续把任务交给系统。"
+    ]
+  },
+  "sections": [
+    {
+      "type": "definition",
+      "header_label": "核心定义",
+      "body": "感知延迟（**Perceived Latency**）是用户主观感受到的等待时间和响应阻滞。它不只由真实耗时决定，还受首次可见反馈、进度是否可解释、输出是否连续、错误是否可恢复等因素影响。在 AI 产品和 **Harness Engineering** 里，用户等待的不只是最终答案，还在等待系统给出“我正在做什么、做到哪一步、是否值得继续等”的信号。",
+      "highlight": "真实延迟讲系统有多快；感知延迟讲用户觉得它有多快、是否愿意继续等。"
+    },
+    {
+      "type": "text_block",
+      "title": "为什么它在驾驭工程里重要",
+      "paragraphs": [
+        "在长链路智能体任务里，模型常会检索、调用工具、规划、重试、等待外部系统返回。这些步骤即使总体耗时不变，只要界面始终静默，用户就会把等待解释为卡住、失败或失控。",
+        "因此，驾驭工程不仅要优化毫秒数，也要设计**可见状态**。例如尽早返回首个 token、展示当前步骤、把长任务拆成可理解阶段、让用户知道何时需要人工确认。这些做法优化的是体验上的等待感。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "感知延迟优化不是“假装很快”，而是把系统真实进展及时暴露给用户。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "影响感知延迟的关键杠杆",
+      "variant": "headline_list",
+      "items": [
+        "首次反馈时间：用户先判断“系统有没有开始工作”。越早出现首个 token、状态文案或骨架屏，越容易建立响应感。",
+        "进度可解释性：只显示转圈，用户不知道系统在做什么。把等待拆成“检索中、调用工具中、整理答案中”等阶段，焦虑感会明显下降。",
+        "输出连续性：一次性给完整结果，和持续给出可读片段，体感不同。流式输出、分块呈现和局部先行完成，通常比静默等待更易接受。",
+        "可恢复与可中断性：等待期间如果能取消、回退、改问或切换人工处理，用户会更愿意继续尝试。可控性本身也会降低主观延迟。"
+      ],
+      "note_label": "特别提示：",
+      "note_text": "如果系统只制造“看起来在动”的假进度，而不反映真实进展，短期可能降躁，长期会伤害信任。"
+    },
+    {
+      "type": "case_compare",
+      "title": "同样 3 秒等待，不同呈现方式差别很大",
+      "scenario": {
+        "question": "当完整回答大约需要 3 秒时，界面怎样呈现更合适？",
+        "setup": "假设同一个智能体都需要检索资料、调用一次工具，再整理回复。后端总耗时接近，但前台呈现方式不同。",
+        "materials_title": "比较前提",
+        "materials": [
+          "同样的后端总耗时：约 3 秒",
+          "同样的最终答案质量"
+        ],
+        "focus": "比较不同呈现方式对等待感、信任和继续使用意愿的影响"
+      },
+      "methods_title": "两种常见呈现方式",
+      "methods": [
+        {
+          "name": "静默等待",
+          "english": "Silent Wait",
+          "definition": "界面在 3 秒内几乎不给可见反馈。",
+          "result": "用户容易怀疑系统卡住、网络断开或任务失败；对长链路任务尤其不友好。",
+          "strength": "实现最简单，前端状态管理成本低。",
+          "best_for": "极短且高度稳定的请求。"
+        },
+        {
+          "name": "流式与阶段反馈",
+          "english": "Streaming + Status",
+          "definition": "先给首个可见响应，再持续展示阶段或片段输出。",
+          "result": "即使总耗时相同，用户也更容易感到系统在推进，并能判断是否值得继续等待。",
+          "strength": "显著改善主观响应感，并提升对系统可控性的判断。",
+          "best_for": "AI 生成、检索增强、工具调用、多步骤代理任务。"
+        }
+      ],
+      "field_order": ["definition", "result", "strength", "best_for"],
+      "method_colors": ["#1D4ED8", "#D92D20"],
+      "note_label": "补充说明：",
+      "note_text": "阶段说明要尽量贴近真实流程；状态越真实，感知延迟优化越可持续。"
+    },
+    {
+      "type": "workflow",
+      "title": "降低感知延迟的常见做法",
+      "subtitle": "先让用户看见系统已开始工作，再让用户持续看见系统仍在推进。",
+      "cards": [
+        {
+          "title": "1 提前首个反馈",
+          "body": "优先缩短首个 token、骨架屏或状态文本出现的时间"
+        },
+        {
+          "title": "2 标明当前阶段",
+          "body": "把检索、调用工具、整理结果等步骤分开显示"
+        },
+        {
+          "title": "3 分块返回内容",
+          "body": "先给摘要、关键字段或局部结果，而不是全程静默"
+        },
+        {
+          "title": "4 给用户控制权",
+          "body": "支持取消、重试、补充条件或转人工"
+        },
+        {
+          "title": "5 追踪真实瓶颈",
+          "body": "结合 INP、TTFT、RUM 和任务轨迹定位慢点"
+        }
+      ],
+      "card_colors": ["#1D4ED8", "#0F766E", "#CA8A04", "#D92D20", "#6B21A8"]
+    },
+    {
+      "type": "phase_table",
+      "title": "常见等待区间的设计建议",
+      "columns": ["区间", "用户主观感受", "更合适的设计动作"],
+      "rows": [
+        ["0-200 ms", "接近即时", "直接响应即可，避免过度动画干扰"],
+        ["200-500 ms", "可感知但通常可接受", "给出轻量按钮态变化或局部骨架屏"],
+        ["500 ms-2 s", "开始明显等待", "建议显示阶段、流式内容或进度提示"],
+        [">2 s", "必须管理期待", "考虑后台执行、通知回收、人工兜底或异步结果交付"]
+      ],
+      "column_widths": [0.18, 0.24, 0.58]
+    },
+    {
+      "type": "text_block",
+      "title": "标准、规范与近期动态",
+      "paragraphs": [
+        "在 Web 场景里，W3C **Event Timing API** 和 Google **Interaction to Next Paint（INP）** 把“用户触发交互后，界面多久真正更新”变成了可测量指标。它们关注的不是后端日志，而是用户何时看到下一次绘制。",
+        "从规范与治理看，**ISO 9241-110:2020** 强调交互应符合任务、可理解、可控并能容错；**ISO/TR 9241-810:2020** 则把智能软件工具和智能代理纳入人机交互讨论范围。对 AI 系统来说，这意味着系统不仅要算得对，也要让用户及时理解系统正在做什么。",
+        "近期动态上，Google 于 **2024年3月12日** 用 INP 取代 FID 成为 Core Web Vitals 的响应性指标，并在 **2024年9月9日** 结束 FID 支持。AI 产品侧，OpenAI 与 Anthropic 的官方文档都把 **streaming**、首字时间和状态反馈列为降低等待感的关键做法。"
+      ],
+      "note_label": "补充说明：",
+      "note_text": "感知延迟不是单一浏览器指标，而是可测量性能与可理解交互共同作用后的用户体验结果。"
+    },
+    {
+      "type": "bullet_list",
+      "title": "相关联词条",
+      "items": [
+        "交互到下一次绘制（INP, Interaction to Next Paint）：衡量交互后多久出现下一次可见更新，是感知延迟的重要网页指标。",
+        "首次输入延迟（FID, First Input Delay）：较早期的交互响应指标，已被 INP 取代。",
+        "首字时间（TTFT, Time to First Token）：生成式 AI 中衡量首个 token 到达的时间，直接影响“开始响应”的体感。",
+        "流式输出（Streaming）：边生成边呈现内容，常用于降低静默等待。",
+        "进度指示器（Progress Indicator）：把不可见计算转成可见状态，帮助用户理解等待。",
+        "乐观界面（Optimistic UI）：先显示预期成功结果，再在后台确认，可显著降低体感等待。",
+        "后台执行（Background Execution）：把长任务移到前台之外，减少用户被迫停留在等待界面。",
+        "实时用户监测（RUM, Real User Monitoring）：从真实用户侧测量交互性能，而不是只看实验室指标。",
+        "上下文工程（Context Engineering）：通过减少无效上下文和错误检索，间接缩短用户等待。",
+        "驾驭工程（Harness Engineering）：把流式反馈、工具状态、重试和人工接管组织成完整运行壳层。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Event Timing API",
+      "source": "W3C Working Draft",
+      "url": "https://www.w3.org/TR/event-timing/"
+    },
+    {
+      "title": "Interaction to Next Paint (INP)",
+      "source": "web.dev，Published 2022-05-06，Last updated 2025-09-02",
+      "url": "https://web.dev/articles/inp"
+    },
+    {
+      "title": "Measure performance with the RAIL model",
+      "source": "web.dev",
+      "url": "https://web.dev/rail/"
+    },
+    {
+      "title": "Interaction to Next Paint becomes a Core Web Vital on March 12",
+      "source": "web.dev Blog，Last updated 2024-01-31",
+      "url": "https://web.dev/blog/inp-cwv-march-12"
+    },
+    {
+      "title": "First Input Delay (FID)",
+      "source": "web.dev",
+      "url": "https://web.dev/articles/fid?hl=en"
+    },
+    {
+      "title": "Latency optimization",
+      "source": "OpenAI API Docs",
+      "url": "https://platform.openai.com/docs/guides/latency-optimization"
+    },
+    {
+      "title": "Reducing latency",
+      "source": "Anthropic Docs",
+      "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-latency"
+    },
+    {
+      "title": "ISO/TR 9241-810:2020 Ergonomics of human-system interaction — Part 810: Robotic, intelligent and autonomous systems",
+      "source": "ISO Technical Report，2020-09",
+      "url": "https://www.iso.org/standard/76577.html"
+    }
+  ]
+}
